@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All 100 film reviews — The Movie Geeks Guide</title>
+    <meta name="description" content="Read every review in The Movie Geeks 100: 100 original essays on the greatest movies of all time, ranked by readers." />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="All 100 film reviews — The Movie Geeks Guide" />
+    <meta property="og:description" content="Read every review in The Movie Geeks 100: 100 original essays on the greatest movies of all time, ranked by readers." />
+    <meta property="og:image" content="../assets/stills/001-jaws.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="review.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    
+  </head>
+  <body class="reviews-index-page">
+    <a class="skip-link" href="#main-content">Skip to the reviews</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner container-wide">
+        <a class="brand" href="../index.html" aria-label="The Movie Geeks Guide, home">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+          <a href="../index.html#top-ten"><span>01</span> The top ten</a>
+          <a href="../index.html#the-list"><span>02</span> The full list</a>
+          <a href="index.html" class="is-active" aria-current="page"><span>03</span> Reviews</a>
+          <a href="../tv/index.html"><span>04</span> TV 50</a>
+          <a href="../games/index.html"><span>05</span> Games 25</a>
+          <a href="../index.html#numbers"><span>06</span> By the numbers</a>
+          <a href="../index.html#about"><span>07</span> About the list</a>
+        </nav>
+
+        <div class="header-tools">
+          <a class="watchlist-shortcut review-header-back" href="../index.html#the-list" aria-label="Back to the full list">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" /></svg>
+            <span class="watchlist-shortcut-label">The 100</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            <span class="menu-label">Menu</span>
+            <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="reviews-hero">
+        <div class="reviews-hero-media" aria-hidden="true">
+          <img src="../assets/stills/001-jaws.jpg" alt="" fetchpriority="high" />
+        </div>
+        <div class="reviews-hero-shade" aria-hidden="true"></div>
+        <div class="container reviews-hero-inner">
+          <p class="review-kicker"><span>The Movie Geeks 100</span> · The reviews</p>
+          <h1>Every film.<br /><em>Argued.</em></h1>
+          <p class="reviews-hero-lede">
+            One hundred films, one hundred original reviews. The canon is only the beginning;
+            the argument is the point.
+          </p>
+          <div class="reviews-hero-foot">
+            <span>100 reviews</span>
+            <span>9 decades</span>
+            <span>No. 001—100</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews-catalogue" id="reviews" aria-labelledby="reviews-title">
+        <div class="container-wide">
+          <div class="reviews-catalogue-head">
+            <div>
+              <p class="section-label">The full critical index</p>
+              <h2 class="reviews-catalogue-title" id="reviews-title">Read the canon.</h2>
+            </div>
+            <p class="reviews-catalogue-intro">
+              Search by title, director, star or genre. Every review is written for this project
+              and follows a reader-voted ranking.
+            </p>
+          </div>
+
+          <div class="reviews-controls" id="reviewControls">
+            <label class="reviews-search" for="reviewSearch">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+              <input
+                type="search"
+                id="reviewSearch"
+                aria-label="Search the reviews"
+                placeholder="Search the reviews, directors, cast…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+
+            <div class="reviews-controls-side">
+              <button class="review-random" type="button" id="randomReview">
+                Surprise me
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3l3 5 3-5h3M4 17h3l3-5 3 5h3M14 7h6v6" /></svg>
+              </button>
+              <p class="reviews-count" id="reviewsCount" aria-live="polite">Showing all 100 reviews</p>
+            </div>
+          </div>
+
+          <div class="reviews-filter-row">
+            <div class="reviews-decades" id="reviewDecades" role="group" aria-label="Filter reviews by decade">
+              <button class="review-chip" type="button" data-decade="all" aria-pressed="true">All</button>
+          <button class="review-chip" type="button" data-decade="2020s" aria-pressed="false">2020s</button>
+          <button class="review-chip" type="button" data-decade="2010s" aria-pressed="false">2010s</button>
+          <button class="review-chip" type="button" data-decade="2000s" aria-pressed="false">2000s</button>
+          <button class="review-chip" type="button" data-decade="1990s" aria-pressed="false">1990s</button>
+          <button class="review-chip" type="button" data-decade="1980s" aria-pressed="false">1980s</button>
+          <button class="review-chip" type="button" data-decade="1970s" aria-pressed="false">1970s</button>
+          <button class="review-chip" type="button" data-decade="1960s" aria-pressed="false">1960s</button>
+          <button class="review-chip" type="button" data-decade="1950s" aria-pressed="false">1950s</button>
+          <button class="review-chip" type="button" data-decade="1940s" aria-pressed="false">1940s</button>
+            </div>
+            <button class="reviews-reset" type="button" id="reviewReset" hidden>Reset filters</button>
+          </div>
+
+          <div class="reviews-grid" id="reviewsGrid">
+            
+        <a
+          class="review-tile"
+          href="001-jaws.html"
+          data-search="jaws 1975 steven spielberg roy scheider robert shaw richard dreyfuss thriller adventure"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/001-jaws.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">001</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1975 · Steven Spielberg</p>
+            <h2>Jaws</h2>
+            <p class="review-tile-dek">The blockbuster that taught Hollywood to fear the water — and to trust what it could not show.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="002-the-godfather.html"
+          data-search="the godfather 1972 francis ford coppola marlon brando al pacino james caan john cazale talia shire crime drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/002-the-godfather.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">002</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1972 · Francis Ford Coppola</p>
+            <h2>The Godfather</h2>
+            <p class="review-tile-dek">A crime saga that behaves like a family tragedy, and a portrait of America as a business built on blood.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="003-the-shawshank-redemption.html"
+          data-search="the shawshank redemption 1994 frank darabont tim robbins morgan freeman william sadler drama"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/003-the-shawshank-redemption.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">003</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1994 · Frank Darabont</p>
+            <h2>The Shawshank Redemption</h2>
+            <p class="review-tile-dek">A prison picture that refuses cheap despair, and finds its suspense in the slow accumulation of dignity.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="004-star-wars-the-empire-strikes-back.html"
+          data-search="star wars the empire strikes back 1980 irvin kershner mark hamill harrison ford carrie fisher billy dee williams david prowse sci fi adventure"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/004-star-wars-the-empire-strikes-back.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">004</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1980 · Irvin Kershner</p>
+            <h2>Star Wars: The Empire Strikes Back</h2>
+            <p class="review-tile-dek">The sequel that treated a fairy tale as a tragedy, and gave the blockbuster its first great downbeat ending.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="005-aliens.html"
+          data-search="aliens 1986 james cameron sigourney weaver michael biehn carrie henn paul reiser bill paxton sci fi action"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/005-aliens.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">005</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1986 · James Cameron</p>
+            <h2>Aliens</h2>
+            <p class="review-tile-dek">Cameron turns horror into a war film and hands Ripley the role she was born for: survivor as commander.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="006-inception.html"
+          data-search="inception 2010 christopher nolan leonardo dicaprio cillian murphy tom hardy elliot page joseph gordon levitt sci fi thriller"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/006-inception.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">006</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2010 · Christopher Nolan</p>
+            <h2>Inception</h2>
+            <p class="review-tile-dek">A heist movie about the stories we build to live with ourselves, wrapped around a spinning top.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="007-goodfellas.html"
+          data-search="goodfellas 1990 martin scorsese robert de niro ray liotta joe pesci lorraine bracco paul sorvino crime drama"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/007-goodfellas.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">007</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1990 · Martin Scorsese</p>
+            <h2>Goodfellas</h2>
+            <p class="review-tile-dek">Scorsese&#039;s mob epic is a tour of seduction, and the seduction is the point.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="008-star-wars-episode-iv-a-new-hope.html"
+          data-search="star wars episode iv a new hope 1977 george lucas harrison ford carrie fisher mark hamill sci fi adventure"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/008-star-wars-episode-iv-a-new-hope.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">008</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1977 · George Lucas</p>
+            <h2>Star Wars: Episode IV – A New Hope</h2>
+            <p class="review-tile-dek">The space serial that rewired the blockbuster, built from B-movie parts and a mythic heart.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="009-the-lord-of-the-rings-the-fellowship-of-the-ring.html"
+          data-search="the lord of the rings the fellowship of the ring 2001 peter jackson elijah wood sean astin ian mckellen viggo mortensen orlando bloom sean bean cate blanchett liv tyler fantasy adventure"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/009-the-lord-of-the-rings-the-fellowship-of-the-ring.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">009</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2001 · Peter Jackson</p>
+            <h2>The Lord Of The Rings: The Fellowship Of The Ring</h2>
+            <p class="review-tile-dek">Jackson&#039;s first Middle-earth film is a patient act of world-building that never forgets the people inside it.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="010-the-dark-knight.html"
+          data-search="the dark knight 2008 christopher nolan christian bale heath ledger aaron eckhart maggie gyllenhaal gary oldman action crime"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/010-the-dark-knight.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">010</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2008 · Christopher Nolan</p>
+            <h2>The Dark Knight</h2>
+            <p class="review-tile-dek">A crime epic in a cape, and the blockbuster that made moral chaos feel like popular entertainment.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="011-pulp-fiction.html"
+          data-search="pulp fiction 1994 quentin tarantino samuel l jackson john travolta uma thurman bruce willis crime drama"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/011-pulp-fiction.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">011</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1994 · Quentin Tarantino</p>
+            <h2>Pulp Fiction</h2>
+            <p class="review-tile-dek">Tarantino&#039;s mosaic of hitmen and small talk made the movies feel dangerous again.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="012-back-to-the-future.html"
+          data-search="back to the future 1985 robert zemeckis michael j fox christopher lloyd lea thompson crispin glover sci fi comedy"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/012-back-to-the-future.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">012</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1985 · Robert Zemeckis</p>
+            <h2>Back To The Future</h2>
+            <p class="review-tile-dek">A time-travel comedy so well engineered that its clockwork never shows.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="013-jurassic-park.html"
+          data-search="jurassic park 1993 steven spielberg sam neill laura dern jeff goldblum richard attenborough adventure sci fi"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/013-jurassic-park.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">013</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1993 · Steven Spielberg</p>
+            <h2>Jurassic Park</h2>
+            <p class="review-tile-dek">Spielberg makes dinosaurs feel like animals, and wonder feel like danger.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="014-raiders-of-the-lost-ark.html"
+          data-search="raiders of the lost ark 1981 steven spielberg harrison ford karen allen paul freeman john rhys davies adventure action"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/014-raiders-of-the-lost-ark.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">014</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1981 · Steven Spielberg</p>
+            <h2>Raiders Of The Lost Ark</h2>
+            <p class="review-tile-dek">The perfect pulp adventure: a hero with a whip, a map, and no time to waste.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="015-blade-runner.html"
+          data-search="blade runner 1982 ridley scott harrison ford rutger hauer sean young daryl hannah sci fi thriller"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/015-blade-runner.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">015</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1982 · Ridley Scott</p>
+            <h2>Blade Runner</h2>
+            <p class="review-tile-dek">A neon noir that asks what makes us human while making the future look impossibly beautiful.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="016-the-godfather-part-ii.html"
+          data-search="the godfather part ii 1974 francis ford coppola al pacino robert de niro john cazale diane keaton crime drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/016-the-godfather-part-ii.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">016</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1974 · Francis Ford Coppola</p>
+            <h2>The Godfather Part II</h2>
+            <p class="review-tile-dek">A sequel that splits its soul in two: the making of a family, and the unmaking of its heir.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="017-alien.html"
+          data-search="alien 1979 ridley scott sigourney weaver tom skerritt john hurt ian holm harry dean stanton horror sci fi"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/017-alien.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">017</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1979 · Ridley Scott</p>
+            <h2>Alien</h2>
+            <p class="review-tile-dek">A haunted-house movie in deep space, with a monster designed to get under the skin.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="018-terminator-2-judgment-day.html"
+          data-search="terminator 2 judgment day 1991 james cameron arnold schwarzenegger linda hamilton edward furlong robert patrick sci fi action"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/018-terminator-2-judgment-day.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">018</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1991 · James Cameron</p>
+            <h2>Terminator 2: Judgment Day</h2>
+            <p class="review-tile-dek">Cameron&#039;s sequel turns a killer robot into a father figure and still finds time for the best chase in blockbuster history.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="019-interstellar.html"
+          data-search="interstellar 2014 christopher nolan matthew mcconaughey anne hathaway jessica chastain sci fi drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/019-interstellar.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">019</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2014 · Christopher Nolan</p>
+            <h2>Interstellar</h2>
+            <p class="review-tile-dek">Nolan&#039;s voyage through relativity and grief is a father-daughter story wearing a space suit.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="020-heat.html"
+          data-search="heat 1995 michael mann al pacino robert de niro val kilmer jon voight crime thriller"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/020-heat.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">020</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1995 · Michael Mann</p>
+            <h2>Heat</h2>
+            <p class="review-tile-dek">Mann&#039;s Los Angeles is a city of professionals, and the film is a study of the cost of doing a job well.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="021-the-lord-of-the-rings-the-return-of-the-king.html"
+          data-search="the lord of the rings the return of the king 2003 peter jackson elijah wood sean astin viggo mortensen ian mckellen orlando bloom fantasy adventure"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/021-the-lord-of-the-rings-the-return-of-the-king.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">021</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2003 · Peter Jackson</p>
+            <h2>The Lord Of The Rings: The Return Of The King</h2>
+            <p class="review-tile-dek">The trilogy&#039;s finale carries its weight like a burden, and earns its tears.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="022-the-matrix.html"
+          data-search="the matrix 1999 lana wachowski lilly wachowski keanu reeves carrie anne moss laurence fishburne hugo weaving sci fi action"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/022-the-matrix.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">022</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1999 · Lana Wachowski, Lilly Wachowski</p>
+            <h2>The Matrix</h2>
+            <p class="review-tile-dek">The Wachowskis&#039; pop-philosophical action landmark made reality the ultimate plot twist.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="023-die-hard.html"
+          data-search="die hard 1988 john mctiernan bruce willis alan rickman bonnie bedelia reginald veljohnson action thriller"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/023-die-hard.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">023</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1988 · John McTiernan</p>
+            <h2>Die Hard</h2>
+            <p class="review-tile-dek">The action movie as a clean, mean machine, with a hero who spends most of the film barefoot.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="024-there-will-be-blood.html"
+          data-search="there will be blood 2007 paul thomas anderson daniel day lewis paul dano ciaran hinds drama history"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/024-there-will-be-blood.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">024</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2007 · Paul Thomas Anderson</p>
+            <h2>There Will Be Blood</h2>
+            <p class="review-tile-dek">A frontier epic about oil, greed and a man who mistakes hunger for destiny.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="025-2001-a-space-odyssey.html"
+          data-search="2001 a space odyssey 1968 stanley kubrick keir dullea gary lockwood william sylvester daniel richter sci fi adventure"
+          data-decade="1960s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/025-2001-a-space-odyssey.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">025</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1968 · Stanley Kubrick</p>
+            <h2>2001: A Space Odyssey</h2>
+            <p class="review-tile-dek">Kubrick&#039;s cosmic odyssey turns technology, evolution and the unknown into pure cinema.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="026-gladiator.html"
+          data-search="gladiator 2000 ridley scott russell crowe joaquin phoenix connie nielsen djimon hounsou action drama"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/026-gladiator.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">026</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2000 · Ridley Scott</p>
+            <h2>Gladiator</h2>
+            <p class="review-tile-dek">Sword-and-sandal spectacle rebuilt with modern muscle and a wounded hero at its centre.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="027-parasite.html"
+          data-search="parasite 2019 bong joon ho song kang ho lee sun kyun cho yeo jeong park so dam choi woo sik thriller drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/027-parasite.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">027</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2019 · Bong Joon Ho</p>
+            <h2>Parasite</h2>
+            <p class="review-tile-dek">Bong&#039;s social thriller slides from comedy to horror without ever losing its footing.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="028-apocalypse-now.html"
+          data-search="apocalypse now 1979 francis ford coppola martin sheen marlon brando robert duvall war drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/028-apocalypse-now.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">028</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1979 · Francis Ford Coppola</p>
+            <h2>Apocalypse Now</h2>
+            <p class="review-tile-dek">The Vietnam War as a river journey into the heart of American delusion.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="029-12-angry-men.html"
+          data-search="12 angry men 1957 sidney lumet henry fonda lee j cobb martin balsam drama crime"
+          data-decade="1950s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/029-12-angry-men.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">029</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1957 · Sidney Lumet</p>
+            <h2>12 Angry Men</h2>
+            <p class="review-tile-dek">One room, twelve men, and a masterclass in the drama of doubt.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="030-casablanca.html"
+          data-search="casablanca 1942 michael curtiz humphrey bogart ingrid bergman paul henreid claude rains romance drama"
+          data-decade="1940s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/030-casablanca.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">030</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1942 · Michael Curtiz</p>
+            <h2>Casablanca</h2>
+            <p class="review-tile-dek">The most quotable romance ever made, and a story about choosing the world over the heart.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="031-the-thing.html"
+          data-search="the thing 1982 john carpenter kurt russell wilford brimley keith david richard masur horror sci fi"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/031-the-thing.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">031</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1982 · John Carpenter</p>
+            <h2>The Thing</h2>
+            <p class="review-tile-dek">Carpenter&#039;s snowbound horror is a paranoid classic about trust, identity and the limits of the body.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="032-seven.html"
+          data-search="seven 1995 david fincher morgan freeman brad pitt kevin spacey gwyneth paltrow crime thriller"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/032-seven.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">032</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1995 · David Fincher</p>
+            <h2>Seven</h2>
+            <p class="review-tile-dek">Fincher&#039;s rain-soaked procedural turns detective work into a descent into the killer&#039;s design.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="033-the-lord-of-the-rings-the-two-towers.html"
+          data-search="the lord of the rings the two towers 2002 peter jackson elijah wood sean astin andy serkis ian mckellen viggo mortensen orlando bloom fantasy adventure"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/033-the-lord-of-the-rings-the-two-towers.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">033</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2002 · Peter Jackson</p>
+            <h2>The Lord Of The Rings: The Two Towers</h2>
+            <p class="review-tile-dek">The middle chapter turns into a war film, and finds its heart in a creature who wants to be loved.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="034-the-shining.html"
+          data-search="the shining 1980 stanley kubrick jack nicholson shelley duvall danny lloyd horror thriller"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/034-the-shining.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">034</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1980 · Stanley Kubrick</p>
+            <h2>The Shining</h2>
+            <p class="review-tile-dek">Kubrick&#039;s Overlook Hotel is a haunted house made of geometry, and the horror is in the pattern.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="035-mad-max-fury-road.html"
+          data-search="mad max fury road 2015 george miller tom hardy charlize theron nicholas hoult riley keough action sci fi"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/035-mad-max-fury-road.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">035</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2015 · George Miller</p>
+            <h2>Mad Max: Fury Road</h2>
+            <p class="review-tile-dek">A two-hour chase that keeps finding new ways to roar, and puts a woman&#039;s fury at the centre.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="036-point-break.html"
+          data-search="point break 1991 kathryn bigelow keanu reeves patrick swayze gary busey lori petty action crime"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/036-point-break.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">036</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1991 · Kathryn Bigelow</p>
+            <h2>Point Break</h2>
+            <p class="review-tile-dek">Bigelow&#039;s surf-and-skydive crime movie is a romance of risk, and it knows it.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="037-fight-club.html"
+          data-search="fight club 1999 david fincher edward norton brad pitt helena bonham carter jared leto drama thriller"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/037-fight-club.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">037</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1999 · David Fincher</p>
+            <h2>Fight Club</h2>
+            <p class="review-tile-dek">Fincher&#039;s anti-consumerist provocation is a movie about masculinity that is also a movie about movies.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="038-the-good-the-bad-and-the-ugly.html"
+          data-search="the good the bad and the ugly 1966 sergio leone clint eastwood eli wallach lee van cleef western adventure"
+          data-decade="1960s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/038-the-good-the-bad-and-the-ugly.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">038</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1966 · Sergio Leone</p>
+            <h2>The Good, The Bad And The Ugly</h2>
+            <p class="review-tile-dek">Leone&#039;s operatic western turns greed into a three-way duel and a punchline about the human race.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="039-lawrence-of-arabia.html"
+          data-search="lawrence of arabia 1962 david lean peter otoole alec guinness omar sharif adventure drama"
+          data-decade="1960s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/039-lawrence-of-arabia.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">039</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1962 · David Lean</p>
+            <h2>Lawrence Of Arabia</h2>
+            <p class="review-tile-dek">Lean&#039;s desert epic is a portrait of a man undone by his own myth, shot with a scale that still astonishes.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="040-mulholland-drive.html"
+          data-search="mulholland drive 2001 david lynch naomi watts laura harring justin theroux mystery drama"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/040-mulholland-drive.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">040</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2001 · David Lynch</p>
+            <h2>Mulholland Drive</h2>
+            <p class="review-tile-dek">Lynch&#039;s dream of Hollywood curdles into a nightmare, and the film never stops rewarding surrender.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="041-schindlers-list.html"
+          data-search="schindlers list 1993 steven spielberg liam neeson ralph fiennes ben kingsley caroline goodall drama history"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/041-schindlers-list.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">041</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1993 · Steven Spielberg</p>
+            <h2>Schindler&#039;s List</h2>
+            <p class="review-tile-dek">Spielberg&#039;s Holocaust drama finds a moral education inside a story of unimaginable scale.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="042-saving-private-ryan.html"
+          data-search="saving private ryan 1998 steven spielberg tom hanks matt damon giovanni ribisi adam goldberg war drama"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/042-saving-private-ryan.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">042</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1998 · Steven Spielberg</p>
+            <h2>Saving Private Ryan</h2>
+            <p class="review-tile-dek">Spielberg&#039;s war film begins with a sensory assault and spends the rest of its time asking what survival is for.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="043-la-la-land.html"
+          data-search="la la land 2016 damien chazelle emma stone ryan gosling jk simmons musical romance"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/043-la-la-land.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">043</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2016 · Damien Chazelle</p>
+            <h2>La La Land</h2>
+            <p class="review-tile-dek">A musical about compromise, ambition and the version of your life that got away.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="044-taxi-driver.html"
+          data-search="taxi driver 1976 martin scorsese robert de niro jodie foster cybill shepherd albert brooks crime drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/044-taxi-driver.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">044</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1976 · Martin Scorsese</p>
+            <h2>Taxi Driver</h2>
+            <p class="review-tile-dek">Scorsese&#039;s nocturnal study of loneliness turns a vigilante fantasy into a spiritual diagnosis.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="045-past-lives.html"
+          data-search="past lives 2023 celine song greta lee teo yoo john magaro romance drama"
+          data-decade="2020s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/045-past-lives.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">045</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2023 · Celine Song</p>
+            <h2>Past Lives</h2>
+            <p class="review-tile-dek">A romance about timing and distance, told with the patience of a memory.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="046-whiplash.html"
+          data-search="whiplash 2014 damien chazelle miles teller jk simmons drama music"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/046-whiplash.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">046</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2014 · Damien Chazelle</p>
+            <h2>Whiplash</h2>
+            <p class="review-tile-dek">Chazelle&#039;s drumming drama is a duel between ambition and abuse, played at full volume.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="047-its-a-wonderful-life.html"
+          data-search="its a wonderful life 1946 frank capra james stewart donna reed lionel barryone thomas mitchell henry travers drama fantasy"
+          data-decade="1940s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/047-its-a-wonderful-life.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">047</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1946 · Frank Capra</p>
+            <h2>It&#039;s A Wonderful Life</h2>
+            <p class="review-tile-dek">Capra&#039;s Christmas classic earns its warmth by staring directly into disappointment.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="048-avengers-infinity-war.html"
+          data-search="avengers infinity war 2018 anthony russo joe russo chris evans robert downey jr mark ruffalo scarlett johansson chadwick boseman chris hemsworth sebastian stan josh brolin action sci fi"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/048-avengers-infinity-war.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">048</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2018 · Anthony Russo, Joe Russo</p>
+            <h2>Avengers: Infinity War</h2>
+            <p class="review-tile-dek">The blockbuster as apocalypse, and the rare franchise film that lets the villain win.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="049-psycho.html"
+          data-search="psycho 1960 alfred hitchcock janet leigh anthony perkins horror thriller"
+          data-decade="1960s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/049-psycho.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">049</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1960 · Alfred Hitchcock</p>
+            <h2>Psycho</h2>
+            <p class="review-tile-dek">Hitchcock&#039;s motel nightmare rewired the rules of what a movie could do to its audience.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="050-no-country-for-old-men.html"
+          data-search="no country for old men 2007 ethan coen joel coen javier bardem tommy lee jones josh brolin woody harrelson crime thriller"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/050-no-country-for-old-men.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">050</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2007 · Ethan Coen, Joel Coen</p>
+            <h2>No Country For Old Men</h2>
+            <p class="review-tile-dek">The Coens&#039; modern western is a thriller about violence as an unstoppable force.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="051-rear-window.html"
+          data-search="rear window 1954 alfred hitchcock james stewart grace kelly mystery thriller"
+          data-decade="1950s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/051-rear-window.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">051</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1954 · Alfred Hitchcock</p>
+            <h2>Rear Window</h2>
+            <p class="review-tile-dek">Hitchcock&#039;s courtyard thriller turns looking into a crime and the audience into an accomplice.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="052-citizen-kane.html"
+          data-search="citizen kane 1941 orson welles orson welles joseph cotten dorothy comingore agnes moorehead drama mystery"
+          data-decade="1940s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/052-citizen-kane.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">052</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1941 · Orson Welles</p>
+            <h2>Citizen Kane</h2>
+            <p class="review-tile-dek">Welles&#039;s debut remade cinema&#039;s grammar and built a mansion out of a single word.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="053-vertigo.html"
+          data-search="vertigo 1958 alfred hitchcock james stewart kim novak mystery thriller"
+          data-decade="1950s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/053-vertigo.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">053</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1958 · Alfred Hitchcock</p>
+            <h2>Vertigo</h2>
+            <p class="review-tile-dek">Hitchcock&#039;s most personal film turns obsession into a spiral and identity into a trap.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="054-get-out.html"
+          data-search="get out 2017 jordan peele daniel kaluuya alison williams bradley whitford catherine keener horror thriller"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/054-get-out.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">054</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2017 · Jordan Peele</p>
+            <h2>Get Out</h2>
+            <p class="review-tile-dek">Peele&#039;s debut turns social discomfort into a horror engine and never lets the audience off the hook.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="055-hot-fuzz.html"
+          data-search="hot fuzz 2007 edgar wright simon pegg nick frost timothy dalton rafe spall paddy considine comedy action"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/055-hot-fuzz.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">055</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2007 · Edgar Wright</p>
+            <h2>Hot Fuzz</h2>
+            <p class="review-tile-dek">Edgar Wright&#039;s cop comedy is a meticulous parody that becomes a great action movie in its own right.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="056-spirited-away.html"
+          data-search="spirited away 2001 hayao miyazaki miyu irino rumi hiiragi animation fantasy"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/056-spirited-away.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">056</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2001 · Hayao Miyazaki</p>
+            <h2>Spirited Away</h2>
+            <p class="review-tile-dek">Miyazaki&#039;s spirit world is a place of wonder and danger, and Chihiro&#039;s courage is the real magic.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="057-seven-samurai.html"
+          data-search="seven samurai 1954 akira kurosawa toshiro mifune takashi shimura keiko tsushima action drama"
+          data-decade="1950s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/057-seven-samurai.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">057</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1954 · Akira Kurosawa</p>
+            <h2>Seven Samurai</h2>
+            <p class="review-tile-dek">Kurosawa&#039;s epic invented the team-up movie and gave it a moral conscience.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="058-titanic.html"
+          data-search="titanic 1997 james cameron leonardo dicaprio kate winslet billy zane kathy bates romance drama"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/058-titanic.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">058</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1997 · James Cameron</p>
+            <h2>Titanic</h2>
+            <p class="review-tile-dek">Cameron&#039;s disaster romance is a technical marvel and a surprisingly effective heartbreaker.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="059-the-exorcist.html"
+          data-search="the exorcist 1973 william friedkin linda blair ellen burstyn max von sydow horror drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/059-the-exorcist.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">059</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1973 · William Friedkin</p>
+            <h2>The Exorcist</h2>
+            <p class="review-tile-dek">Friedkin&#039;s horror classic treats faith, guilt and parenthood with the seriousness of a drama.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="060-fargo.html"
+          data-search="fargo 1996 joel coen ethan coen frances mcdormand william h macy steve buscemi crime comedy"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/060-fargo.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">060</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1996 · Joel Coen, Ethan Coen</p>
+            <h2>Fargo</h2>
+            <p class="review-tile-dek">The Coens&#039; snowbound crime story finds comedy and grace in a world of small, terrible decisions.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="061-the-social-network.html"
+          data-search="the social network 2010 david fincher jesse eisenberg andrew garfield justin timberlake armie hammer drama history"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/061-the-social-network.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">061</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2010 · David Fincher</p>
+            <h2>The Social Network</h2>
+            <p class="review-tile-dek">Fincher and Sorkin turn a website&#039;s origin story into a portrait of genius and alienation.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="062-eternal-sunshine-of-the-spotless-mind.html"
+          data-search="eternal sunshine of the spotless mind 2004 michel gondry jim carrey kate winslet tom wilkinson elijah wood mark ruffalo romance sci fi"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/062-eternal-sunshine-of-the-spotless-mind.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">062</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2004 · Michel Gondry</p>
+            <h2>Eternal Sunshine Of The Spotless Mind</h2>
+            <p class="review-tile-dek">Gondry and Kaufman&#039;s romance is a memory palace, and the palace is falling down.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="063-the-big-lebowski.html"
+          data-search="the big lebowski 1998 ethan coen joel coen jeff bridges john goodman julianne moore steve buscemi philip seymour hoffman comedy crime"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/063-the-big-lebowski.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">063</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1998 · Ethan Coen, Joel Coen</p>
+            <h2>The Big Lebowski</h2>
+            <p class="review-tile-dek">The Coens&#039; slacker noir is a shaggy-dog story with a cult following and a lot of rug-related trauma.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="064-oppenheimer.html"
+          data-search="oppenheimer 2023 christopher nolan cillian murphy emily blunt robert downey jr matt damon florence pugh drama history"
+          data-decade="2020s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/064-oppenheimer.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">064</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2023 · Christopher Nolan</p>
+            <h2>Oppenheimer</h2>
+            <p class="review-tile-dek">Nolan&#039;s biopic is a three-hour moral explosion, built from faces, sound and history.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="065-predator.html"
+          data-search="predator 1987 john mctiernan arnold schwarzenegger carl weathers elpidia carrillo kevin peter hall action sci fi"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/065-predator.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">065</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1987 · John McTiernan</p>
+            <h2>Predator</h2>
+            <p class="review-tile-dek">McTiernan&#039;s jungle action movie is a lean, mean hunt with a great monster and better suspense.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="066-indiana-jones-and-the-last-crusade.html"
+          data-search="indiana jones and the last crusade 1989 steven spielberg harrison ford sean connery alison doody denholm elliott john rhys davies adventure action"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/066-indiana-jones-and-the-last-crusade.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">066</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1989 · Steven Spielberg</p>
+            <h2>Indiana Jones And The Last Crusade</h2>
+            <p class="review-tile-dek">Spielberg&#039;s father-son adventure is the warmest and funniest of the original Indiana Jones trilogy.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="067-do-the-right-thing.html"
+          data-search="do the right thing 1989 spike lee danny aiello ossie davis ruby dee john turturro drama crime"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/067-do-the-right-thing.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">067</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1989 · Spike Lee</p>
+            <h2>Do The Right Thing</h2>
+            <p class="review-tile-dek">Spike Lee&#039;s Brooklyn masterpiece turns a heatwave into a pressure cooker of race, power and love.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="068-avengers-endgame.html"
+          data-search="avengers endgame 2019 anthony russo joe russo chris evans robert downey jr chris hemsworth mark ruffalo scarlett johansson paul rudd jeremy renner josh brolin action sci fi"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/068-avengers-endgame.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">068</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2019 · Anthony Russo, Joe Russo</p>
+            <h2>Avengers: Endgame</h2>
+            <p class="review-tile-dek">The Avengers finale is a victory lap, a time heist and a genuine farewell.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="069-the-babadook.html"
+          data-search="the babadook 2014 jennifer kent essie davis noah wiseman horror drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/069-the-babadook.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">069</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2014 · Jennifer Kent</p>
+            <h2>The Babadook</h2>
+            <p class="review-tile-dek">Jennifer Kent&#039;s horror debut turns grief and parenting into a monster story that gets under the skin.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="070-children-of-men.html"
+          data-search="children of men 2006 alfonso cuaron clive owen clare hope ashitey julianne moore michael caine sci fi thriller"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/070-children-of-men.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">070</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2006 · Alfonso Cuarón</p>
+            <h2>Children Of Men</h2>
+            <p class="review-tile-dek">Cuarón&#039;s dystopia is a technical marvel and a furious argument about hope in a world that has run out.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="071-arrival.html"
+          data-search="arrival 2016 denis villeneuve amy adams jeremy renner forest whitaker michael stuhlbarg sci fi drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/071-arrival.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">071</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2016 · Denis Villeneuve</p>
+            <h2>Arrival</h2>
+            <p class="review-tile-dek">Villeneuve&#039;s first-contact film is about language, time and the courage to love anyway.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="072-magnolia.html"
+          data-search="magnolia 1999 paul thomas anderson john c reilly tom cruise julianne moore philip seymour hoffman drama mystery"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/072-magnolia.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">072</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1999 · Paul Thomas Anderson</p>
+            <h2>Magnolia</h2>
+            <p class="review-tile-dek">P.T. Anderson&#039;s ensemble epic is a reckless, beautiful mosaic of regret, chance and frogs.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="073-the-lion-king.html"
+          data-search="the lion king 1994 roger allers rob minkoff matthew broderick james earl jones jeremy irons animation family"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/073-the-lion-king.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">073</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1994 · Roger Allers, Rob Minkoff</p>
+            <h2>The Lion King</h2>
+            <p class="review-tile-dek">Disney&#039;s savannah epic is Shakespeare for children, and animation at its most mythic.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="074-trainspotting.html"
+          data-search="trainspotting 1996 danny boyle ewan mcgregor ewen bremner jonny lee miller robert carlyle kelly macdonald drama comedy"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/074-trainspotting.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">074</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1996 · Danny Boyle</p>
+            <h2>Trainspotting</h2>
+            <p class="review-tile-dek">Boyle&#039;s Edinburgh addiction drama is a rush of style and a terrifying look at the cost of escape.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="075-the-silence-of-the-lambs.html"
+          data-search="the silence of the lambs 1991 jonathan demme jodie foster anthony hopkins scott glenn ted levine thriller horror"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/075-the-silence-of-the-lambs.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">075</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1991 · Jonathan Demme</p>
+            <h2>The Silence Of The Lambs</h2>
+            <p class="review-tile-dek">Demme&#039;s procedural is a psychological duel, and one of the great thrillers of the modern era.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="076-once-upon-a-time-in-hollywood.html"
+          data-search="once upon a time in hollywood 2019 quentin tarantino leonardo dicaprio brad pitt margot robbie comedy drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/076-once-upon-a-time-in-hollywood.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">076</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2019 · Quentin Tarantino</p>
+            <h2>Once Upon A Time In Hollywood</h2>
+            <p class="review-tile-dek">Tarantino&#039;s elegy for 1969 Los Angeles is a hangout movie that turns into a fairy tale of mercy.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="077-in-the-mood-for-love.html"
+          data-search="in the mood for love 2000 wong kar wai tony leung maggie cheung romance drama"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/077-in-the-mood-for-love.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">077</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2000 · Wong Kar Wai</p>
+            <h2>In The Mood For Love</h2>
+            <p class="review-tile-dek">Wong Kar-wai&#039;s romance is a masterpiece of restraint, built from glances, corridors and missed chances.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="078-ghostbusters.html"
+          data-search="ghostbusters 1984 ivan reitman dan aykroyd harold ramis bill murray ernie hudson sigourney weaver comedy fantasy"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/078-ghostbusters.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">078</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1984 · Ivan Reitman</p>
+            <h2>Ghostbusters</h2>
+            <p class="review-tile-dek">A supernatural comedy with a perfect cast, a great premise and a theme song that will never die.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="079-paddington-2.html"
+          data-search="paddington 2 2017 paul king ben whishaw hugh bonneville sally hawkins hugh grant brendan gleeson comedy family"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/079-paddington-2.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">079</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2017 · Paul King</p>
+            <h2>Paddington 2</h2>
+            <p class="review-tile-dek">A sequel that improves on joy, and a film that believes kindness is a superpower.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="080-spider-man-into-the-spider-verse.html"
+          data-search="spider man into the spider verse 2018 bob persichetti peter ramsey rodney rothman shameik moore jake johnson hailee steinfeld mahershala ali brian tyree henry animation action"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/080-spider-man-into-the-spider-verse.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">080</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2018 · Bob Persichetti, Peter Ramsey, Rodney Rothman</p>
+            <h2>Spider-Man: Into The Spider-Verse</h2>
+            <p class="review-tile-dek">Into the Spider-Verse broke animation open and made every other comic-book movie look flat.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="081-everything-everywhere-all-at-once.html"
+          data-search="everything everywhere all at once 2022 daniel scheinert daniel kwan michelle yeoh ke huy quan stephanie hsu jamie lee curtis sci fi comedy"
+          data-decade="2020s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/081-everything-everywhere-all-at-once.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">081</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2022 · Daniel Scheinert, Daniel Kwan</p>
+            <h2>Everything Everywhere All At Once</h2>
+            <p class="review-tile-dek">The Daniels&#039; multiverse movie is maximalist, silly and, at its core, a story about a mother and daughter.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="082-brokeback-mountain.html"
+          data-search="brokeback mountain 2005 ang lee heath ledger jake gyllenhaal anne hathaway michelle williams romance drama"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/082-brokeback-mountain.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">082</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2005 · Ang Lee</p>
+            <h2>Brokeback Mountain</h2>
+            <p class="review-tile-dek">Ang Lee&#039;s love story is a portrait of desire and repression, set against a landscape that dwarfs both.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="083-inglourious-basterds.html"
+          data-search="inglourious basterds 2009 quentin tarantino melanie laurent brad pitt michael fassbender christoph waltz war thriller"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/083-inglourious-basterds.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">083</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2009 · Quentin Tarantino</p>
+            <h2>Inglourious Basterds</h2>
+            <p class="review-tile-dek">Tarantino&#039;s war film is a suspense machine, a film lover&#039;s fantasy and a revenge tragedy in disguise.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="084-pans-labyrinth.html"
+          data-search="pans labyrinth 2006 guillermo del toro ivana baquero ariadna gil doug jones fantasy drama"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/084-pans-labyrinth.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">084</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2006 · Guillermo del Toro</p>
+            <h2>Pan&#039;s Labyrinth</h2>
+            <p class="review-tile-dek">Del Toro&#039;s dark fairy tale uses fantasy to confront fascism, and refuses to let either one off the hook.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="085-rocky.html"
+          data-search="rocky 1976 john g avildsen sylvester stallone talia shire carl weathers drama sport"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/085-rocky.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">085</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1976 · John G. Avildsen</p>
+            <h2>Rocky</h2>
+            <p class="review-tile-dek">The underdog story that became a myth, and a film that earns its final bell.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="086-lady-bird.html"
+          data-search="lady bird 2017 greta gerwig saoirse ronan timothee chalamet lucas hedges laurie metcalf comedy drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/086-lady-bird.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">086</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2017 · Greta Gerwig</p>
+            <h2>Lady Bird</h2>
+            <p class="review-tile-dek">Gerwig&#039;s coming-of-age story is a mother-daughter comedy with a sharp eye and a soft heart.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="087-raging-bull.html"
+          data-search="raging bull 1980 martin scorsese robert de niro cathy moriarty joe pesci drama sport"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/087-raging-bull.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">087</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1980 · Martin Scorsese</p>
+            <h2>Raging Bull</h2>
+            <p class="review-tile-dek">Scorsese&#039;s boxing biopic is a black-and-white study of self-destruction, and De Niro&#039;s greatest performance.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="088-the-piano.html"
+          data-search="the piano 1993 jane campion holly hunter harvey keitel anna paquin sam neill drama romance"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/088-the-piano.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">088</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1993 · Jane Campion</p>
+            <h2>The Piano</h2>
+            <p class="review-tile-dek">Campion&#039;s Victorian drama is a sensual, mysterious film about desire, silence and power.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="089-american-psycho.html"
+          data-search="american psycho 2000 mary harron christian bale jared leto willem dafoe justin theroux thriller comedy"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/089-american-psycho.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">089</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2000 · Mary Harron</p>
+            <h2>American Psycho</h2>
+            <p class="review-tile-dek">Harron&#039;s satire is a surface-perfect horror comedy about status, emptiness and the stories men tell.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="090-groundhog-day.html"
+          data-search="groundhog day 1993 harold ramis bill murray andie mcdowell chris elliott stephen tobolowsky comedy fantasy"
+          data-decade="1990s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/090-groundhog-day.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">090</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1993 · Harold Ramis</p>
+            <h2>Groundhog Day</h2>
+            <p class="review-tile-dek">The time-loop comedy that became a quiet philosophical masterpiece.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="091-the-grand-budapest-hotel.html"
+          data-search="the grand budapest hotel 2014 wes anderson ralph fiennes tony revolori saoirse ronan comedy drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/091-the-grand-budapest-hotel.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">091</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2014 · Wes Anderson</p>
+            <h2>The Grand Budapest Hotel</h2>
+            <p class="review-tile-dek">Anderson&#039;s pastel confection is a melancholy story about civility, memory and a vanished world.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="092-one-flew-over-the-cuckoos-nest.html"
+          data-search="one flew over the cuckoos nest 1975 milos forman jack nicholson louise fletcher michael berryman drama"
+          data-decade="1970s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/092-one-flew-over-the-cuckoos-nest.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">092</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1975 · Milos Forman</p>
+            <h2>One Flew Over The Cuckoo&#039;s Nest</h2>
+            <p class="review-tile-dek">Forman&#039;s asylum drama is a rebellion story, and one of the great American films of the 1970s.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="093-lost-in-translation.html"
+          data-search="lost in translation 2003 sofia coppola bill murray scarlett johansson giovanni ribisi drama romance"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/093-lost-in-translation.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">093</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2003 · Sofia Coppola</p>
+            <h2>Lost In Translation</h2>
+            <p class="review-tile-dek">Coppola&#039;s Tokyo romance is a mood, a city and two people who find each other at the right time.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="094-moonlight.html"
+          data-search="moonlight 2016 barry jenkins trevante rhodes mahershala ali naomie harris alex r hibbert ashton sanders drama"
+          data-decade="2010s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/094-moonlight.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">094</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2016 · Barry Jenkins</p>
+            <h2>Moonlight</h2>
+            <p class="review-tile-dek">Jenkins&#039;s three-part coming-of-age story is a tender, formally beautiful portrait of identity and love.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="095-memento.html"
+          data-search="memento 2000 christopher nolan guy pearce carrie anne moss joe pantoliano mystery thriller"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/095-memento.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">095</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2000 · Christopher Nolan</p>
+            <h2>Memento</h2>
+            <p class="review-tile-dek">Nolan&#039;s reverse-chronology thriller puts the audience in the detective&#039;s fractured mind.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="096-e-t-the-extra-terrestrial.html"
+          data-search="et the extra terrestrial 1982 steven spielberg henry thomas drew barrymore sci fi family"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/096-e-t-the-extra-terrestrial.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">096</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1982 · Steven Spielberg</p>
+            <h2>E.T. The Extra Terrestrial</h2>
+            <p class="review-tile-dek">Spielberg&#039;s alien friendship story is a direct line to childhood wonder, and it still flies.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="097-barbie.html"
+          data-search="barbie 2023 greta gerwig margot robbie ryan gosling america ferrera ariana greenblatt comedy fantasy"
+          data-decade="2020s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/097-barbie.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">097</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2023 · Greta Gerwig</p>
+            <h2>Barbie</h2>
+            <p class="review-tile-dek">Gerwig&#039;s plastic fantasia is a witty, colourful blockbuster with a surprising amount on its mind.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="098-when-harry-met-sally.html"
+          data-search="when harry met sally 1989 rob reiner billy crystal meg ryan carrie fisher romance comedy"
+          data-decade="1980s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/098-when-harry-met-sally.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">098</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">1989 · Rob Reiner</p>
+            <h2>When Harry Met Sally...</h2>
+            <p class="review-tile-dek">The romantic comedy as a decade-long conversation, with one perfect script and two perfect performances.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="099-portrait-of-a-lady-on-fire.html"
+          data-search="portrait of a lady on fire 2020 celine sciamma noemie merlant adele haenel romance drama"
+          data-decade="2020s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/099-portrait-of-a-lady-on-fire.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">099</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2020 · Céline Sciamma</p>
+            <h2>Portrait Of A Lady On Fire</h2>
+            <p class="review-tile-dek">Sciamma&#039;s 18th-century romance is a film of glances, paintings and a love that cannot be spoken.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+
+        <a
+          class="review-tile"
+          href="100-avatar.html"
+          data-search="avatar 2009 james cameron sam worthington zoe saldana stephen lang sigourney weaver sci fi adventure"
+          data-decade="2000s"
+        >
+          <div class="review-tile-media">
+            <img src="../assets/stills/100-avatar.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="review-tile-rank">100</span>
+            <span class="review-tile-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+          <div class="review-tile-body">
+            <p class="review-tile-meta">2009 · James Cameron</p>
+            <h2>Avatar</h2>
+            <p class="review-tile-dek">Cameron&#039;s Pandora is a world-building spectacle that made 3D feel like a new way of seeing.</p>
+            <span class="review-tile-link">Read the review</span>
+          </div>
+        </a>
+          </div>
+
+          <div class="reviews-empty" id="reviewsEmpty" hidden>
+            <p class="section-label">No reviews found</p>
+            <h2>Try a different angle.</h2>
+            <p>No films match those filters. Reset the search or browse the whole canon.</p>
+            <button class="button review-button-outline" type="button" id="reviewsEmptyReset">Show all reviews</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews-tv" aria-labelledby="reviews-tv-title">
+        <span class="reviews-tv-scanlines" aria-hidden="true"></span>
+        <div class="container-wide reviews-tv-inner">
+          <div class="reviews-tv-heading">
+            <p class="section-label">04 / The TV canon</p>
+            <h2 id="reviews-tv-title">After the credits,<br /><em>keep watching.</em></h2>
+            <p class="reviews-tv-lede">
+              The film canon is only half the argument. Fifty shows, ranked separately — from
+              <strong>The Sopranos</strong> to <strong>The Prisoner</strong>.
+            </p>
+            <a class="button reviews-tv-button" href="../tv/index.html">
+              Explore the TV 50
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+          <ol class="reviews-tv-list" aria-label="Top three TV shows">
+            <li>
+              <a href="../tv/index.html#show-01">
+                <span class="reviews-tv-rank">01</span>
+                <span class="reviews-tv-copy">
+                  <strong>The Sopranos</strong>
+                  <small>HBO · 1999–2007</small>
+                </span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="../tv/index.html#show-02">
+                <span class="reviews-tv-rank">02</span>
+                <span class="reviews-tv-copy">
+                  <strong>The Wire</strong>
+                  <small>HBO · 2002–2008</small>
+                </span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="../tv/index.html#show-03">
+                <span class="reviews-tv-rank">03</span>
+                <span class="reviews-tv-copy">
+                  <strong>Breaking Bad</strong>
+                  <small>AMC · 2008–2013</small>
+                </span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+
+    <footer class="site-footer review-footer">
+      <div class="container-wide footer-top">
+        <a class="brand" href="../index.html" aria-label="The Movie Geeks Guide, home">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../index.html#the-list">Full list</a>
+          <a href="../index.html#cinema">In cinemas</a>
+          <a href="index.html">All reviews</a>
+          <a href="../tv/index.html">TV 50</a>
+          <a href="../games/index.html">Games 25</a>
+          <a href="../index.html#numbers">Numbers</a>
+          <a href="../index.html#about">About</a>
+        </nav>
+        <button class="back-to-top" type="button" data-back-to-top>
+          Back to top
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </button>
+      </div>
+      <div class="container-wide footer-bottom">
+        <p>© 2026 The Movie Geeks Guide. Independent editorial project.</p>
+        <p>Film ranking source: a reader-voted poll, November 2026. Reviews, The Movie Geeks 50 and The Movie Geeks 25 are original to this site.</p>
+      </div>
+    </footer>
+
+    <script src="reviews.js"></script>
+  </body>
+</html>

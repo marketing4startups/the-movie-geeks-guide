@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Movie Geeks Guide — The Greatest Movies of All Time</title>
+    <meta
+      name="description"
+      content="Explore The Movie Geeks Guide: the greatest movies of all time, ranked by a reader-voted poll. Browse all 100 films, build a watchlist and argue about the canon."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Movie Geeks Guide — The Greatest Movies of All Time" />
+    <meta
+      property="og:description"
+      content="100 films. One impossible ranking. The Movie Geeks 100, a reader-voted canon."
+    />
+    <meta property="og:image" content="assets/stills/001-jaws.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/stills/001-jaws.jpg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to the films</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner container-wide">
+        <a class="brand" href="#top" aria-label="The Movie Geeks Guide, back to top">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+          <a href="#top-ten"><span>01</span> The top ten</a>
+          <a href="#the-list"><span>02</span> The full list</a>
+          <a href="reviews/index.html"><span>03</span> Reviews</a>
+          <a href="tv/index.html"><span>04</span> TV 50</a>
+          <a href="games/index.html"><span>05</span> Games 25</a>
+          <a href="#numbers"><span>06</span> By the numbers</a>
+          <a href="#about"><span>07</span> About the list</a>
+          <button class="nav-watchlist" type="button" data-show-watchlist>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16l-5.5 3.5v-15Z" /></svg>
+            My watchlist <span class="watch-count" data-watch-count>0</span>
+          </button>
+        </nav>
+
+        <div class="header-tools">
+          <button
+            class="watchlist-shortcut"
+            type="button"
+            data-show-watchlist
+            aria-label="Show my watchlist"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16l-5.5 3.5v-15Z" /></svg>
+            <span class="watchlist-shortcut-label">My list</span>
+            <span class="watch-count" data-watch-count>0</span>
+          </button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            <span class="menu-label">Menu</span>
+            <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/stills/001-jaws.jpg" alt="" fetchpriority="high" />
+        </div>
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="hero-frame" aria-hidden="true"></div>
+
+        <div class="hero-inner container-wide">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-reveal>
+              <span class="live-dot" aria-hidden="true"></span>
+              The definitive film countdown
+              <span class="hero-edition">2026 edition</span>
+            </p>
+
+            <h1 class="hero-title" id="hero-title" data-reveal style="--delay: 80ms">
+              <span class="hero-the">The</span>
+              <span class="hero-movie-geeks">Movie Geeks</span>
+              <span class="hero-guide">Guide</span>
+            </h1>
+
+            <p class="hero-lede" data-reveal style="--delay: 160ms">
+              The greatest films ever made — voted by readers, cross-examined by the critics,
+              and argued over by everyone else. One hundred essentials. One impossible ranking.
+            </p>
+
+            <div class="hero-actions" data-reveal style="--delay: 240ms">
+              <a class="button button-primary" href="#the-list">
+                Explore the 100
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+              <button class="button button-ghost" type="button" data-random-film>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.6-.9 3.5-2.1M14.5 9.1C15.4 7.9 16.1 7 17 7h3M17 14l3 3-3 3" /></svg>
+                Surprise me
+              </button>
+            </div>
+
+            <p class="hero-note" data-reveal style="--delay: 300ms">
+              From <strong>1941</strong> to <strong>2023</strong><span aria-hidden="true">·</span>
+              9 decades of cinema<span aria-hidden="true">·</span> Updated November 2026
+            </p>
+          </div>
+
+          <aside class="hero-feature" data-reveal style="--delay: 200ms" aria-label="The number one film">
+            <div class="hero-feature-topline">
+              <span>Now showing</span>
+              <span>No. 001</span>
+            </div>
+            <button class="hero-still" type="button" data-film-rank="1" aria-label="Open number one: Jaws (1975)">
+              <span class="hero-still-rank" aria-hidden="true">01</span>
+              <span class="hero-still-copy">
+                <span class="hero-still-label">The number one film</span>
+                <span class="hero-still-title">Jaws</span>
+                <span class="hero-still-meta">1975 <span aria-hidden="true">/</span> Steven Spielberg</span>
+              </span>
+              <span class="hero-still-open" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </span>
+            </button>
+            <p class="hero-feature-caption">The original summer blockbuster. Still the one to beat.</p>
+          </aside>
+        </div>
+
+        <div class="hero-footer container-wide">
+          <span class="hero-footer-note">The Movie Geeks 100 · Reader-voted</span>
+          <a class="scroll-cue" href="#manifesto">
+            <span>Enter the list</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+          <span class="hero-footer-count">01 <span aria-hidden="true">—</span> 100</span>
+        </div>
+
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+      </section>
+
+      <section class="manifesto section-paper" id="manifesto" aria-labelledby="manifesto-title">
+        <div class="container manifesto-grid">
+          <p class="section-label" data-reveal>00 / The countdown</p>
+          <div class="manifesto-copy" data-reveal style="--delay: 60ms">
+            <h2 id="manifesto-title">One list.<br /><em>A hundred arguments.</em></h2>
+            <p>
+              For its first major update in almost five years, the canon was handed back to its
+              readers. Thousands of ballots were weighted, tallied and cross-referenced with the
+              critics. The result is a countdown that spans 82 years, nine decades and
+              every kind of cinema — from the multiplex to the arthouse.
+            </p>
+            <p>
+              We've turned that ranking into a living archive. Browse the full hundred, find your next
+              blind spot, or save the films you're determined to finally watch.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.empireonline.com/movies/features/best-movies-2/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read the original countdown
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+          </div>
+
+          <dl class="manifesto-facts" data-reveal style="--delay: 120ms">
+            <div>
+              <dt>Films</dt>
+              <dd>100</dd>
+            </div>
+            <div>
+              <dt>Years of cinema</dt>
+              <dd>82</dd>
+            </div>
+            <div>
+              <dt>Decades</dt>
+              <dd>09</dd>
+            </div>
+            <p class="facts-note">Ranked by readers and critics. Introduced by <strong>Jaws</strong>.</p>
+          </dl>
+        </div>
+      </section>
+
+      <section class="top-ten section-paper" id="top-ten" aria-labelledby="top-ten-title">
+        <div class="container-wide">
+          <header class="section-head top-ten-head">
+            <div>
+              <p class="section-label" data-reveal>01 / The top ten</p>
+              <h2 class="section-title" id="top-ten-title" data-reveal style="--delay: 50ms">The final ten.</h2>
+            </div>
+            <div class="section-head-aside" data-reveal style="--delay: 100ms">
+              <p>
+                The summit of the countdown. Ten films that have shaped the way we watch, quote and
+                argue about movies.
+              </p>
+              <div class="carousel-controls">
+                <button class="circle-button" type="button" id="topPrev" aria-label="Scroll top ten left">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" /></svg>
+                </button>
+                <button class="circle-button" type="button" id="topNext" aria-label="Scroll top ten right">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="top-ten-track" id="topTenTrack" tabindex="0" aria-label="Top ten films, horizontally scrollable">
+          </div>
+          <p class="scroll-hint">Drag or scroll sideways <span aria-hidden="true">→</span></p>
+        </div>
+      </section>
+
+      <!-- Weekly cinema releases: update the week label, dates, cards and stamp each week. -->
+      <section class="cinema" id="cinema" aria-labelledby="cinema-title">
+        <div class="cinema-marquee" aria-hidden="true">
+          <span>Now showing</span>
+          <span>Week of 20 November 2026</span>
+          <span>Five new releases</span>
+        </div>
+
+        <div class="container-wide cinema-inner">
+          <header class="cinema-head">
+            <div>
+              <p class="section-label" data-reveal>Now showing / Week of 20 November 2026</p>
+              <h2 class="cinema-title" id="cinema-title" data-reveal style="--delay: 50ms">
+                New in cinemas<br /><em>this week.</em>
+              </h2>
+            </div>
+            <div class="cinema-intro" data-reveal style="--delay: 100ms">
+              <p>
+                Five films open in US cinemas on Friday — a return to Panem, a backstage Hamlet
+                drama, a family thriller, a Nicolas Cage siege and an Emirati horror story.
+              </p>
+              <p class="cinema-stamp">
+                <span aria-hidden="true"></span>
+                Updated <time datetime="2026-11-18">18 November 2026</time>
+              </p>
+            </div>
+          </header>
+
+          <article class="cinema-lead" data-reveal>
+            <time class="cinema-lead-date" datetime="2026-11-20">
+              <span>Friday</span>
+              <strong>20</strong>
+              <span>November 2026</span>
+            </time>
+            <div class="cinema-lead-copy">
+              <p class="cinema-kicker"><span aria-hidden="true"></span> The week's biggest opening</p>
+              <h3 class="cinema-lead-title">
+                The Hunger Games:
+                <em>Sunrise on the Reaping</em>
+              </h3>
+              <p class="cinema-credits">
+                Directed by Francis Lawrence <span aria-hidden="true">/</span>
+                Lionsgate <span aria-hidden="true">/</span> 2h 38m
+              </p>
+              <p class="cinema-lead-note">
+                Suzanne Collins' prequel returns to Panem for the 50th Hunger Games — the Second
+                Quarter Quell — with Joseph Zada as a young Haymitch Abernathy. Jesse Plemons,
+                Elle Fanning, Kieran Culkin, Ralph Fiennes and Glenn Close fill out the cast.
+              </p>
+              <p class="cinema-lead-cast">
+                <span>Starring</span> Joseph Zada, Jesse Plemons, Elle Fanning, Kieran Culkin,
+                Ralph Fiennes, Glenn Close
+              </p>
+            </div>
+            <div class="cinema-stub" aria-hidden="true">
+              <span class="cinema-stub-label">Admit one</span>
+              <span class="cinema-stub-title">The Hunger Games</span>
+              <span class="cinema-stub-sub">Sunrise on the Reaping</span>
+              <span class="cinema-stub-meta">Screen 01 / Row H / Seat 12</span>
+              <span class="cinema-barcode"></span>
+              <span class="cinema-stub-code">20 NOV 2026</span>
+            </div>
+          </article>
+
+          <ul class="cinema-list">
+            <li class="cinema-card" data-reveal>
+              <div class="cinema-card-top">
+                <time datetime="2026-11-20">20 Nov</time>
+                <span>Festival drama</span>
+              </div>
+              <h3>Elsinore</h3>
+              <p class="cinema-credits">
+                Dir. Simon Stone <span aria-hidden="true">/</span> Focus Features
+                <span aria-hidden="true">/</span> 1h 51m
+              </p>
+              <p class="cinema-card-note">
+                Andrew Scott plays Ian Charleson, the actor who took on Hamlet at the National
+                Theatre in 1989 while AIDS was killing him. Olivia Colman is the doctor who tells
+                him not to.
+              </p>
+              <p class="cinema-card-cast">
+                <span>Starring</span> Andrew Scott, Olivia Colman, Billie Piper, Johnny Flynn
+              </p>
+              <p class="cinema-card-genre">Biography / Drama</p>
+            </li>
+
+            <li class="cinema-card" data-reveal style="--delay: 60ms">
+              <div class="cinema-card-top">
+                <time datetime="2026-11-20">20 Nov</time>
+                <span>Sundance premiere</span>
+              </div>
+              <h3>Josephine</h3>
+              <p class="cinema-credits">
+                Dir. Beth de Araújo <span aria-hidden="true">/</span> Sumerian Pictures
+                <span aria-hidden="true">/</span> 2h 1m
+              </p>
+              <p class="cinema-card-note">
+                Eight-year-old Josephine witnesses a brutal assault in Golden Gate Park, and the
+                aftermath leaves her in the grip of fear and paranoia. Channing Tatum and Gemma Chan
+                play her parents for writer-director Beth de Araújo.
+              </p>
+              <p class="cinema-card-cast">
+                <span>Starring</span> Channing Tatum, Gemma Chan, Mason Reeves, Philip Ettinger
+              </p>
+              <p class="cinema-card-genre">Crime / Drama / Thriller</p>
+            </li>
+
+            <li class="cinema-card" data-reveal style="--delay: 120ms">
+              <div class="cinema-card-top">
+                <time datetime="2026-11-20">20 Nov</time>
+                <span>Diner standoff</span>
+              </div>
+              <h3>Best Pancakes in the County</h3>
+              <p class="cinema-credits">
+                Dir. Ken Sanzel <span aria-hidden="true">/</span> Independent Film Company
+                <span aria-hidden="true">/</span> 1h 38m
+              </p>
+              <p class="cinema-card-note">
+                A small-town diner becomes the centre of a one-night standoff involving rogue
+                federal agents, a con man and a waitress who knows more than she lets on. Nicolas
+                Cage and Justin Long lead the siege.
+              </p>
+              <p class="cinema-card-cast">
+                <span>Starring</span> Nicolas Cage, Justin Long, Shelley Hennig, Ravi Patel
+              </p>
+              <p class="cinema-card-genre">Action / Crime / Thriller</p>
+            </li>
+
+            <li class="cinema-card" data-reveal style="--delay: 180ms">
+              <div class="cinema-card-top">
+                <time datetime="2026-11-20">20 Nov</time>
+                <span>Festival horror</span>
+              </div>
+              <h3>The Vile <span class="cinema-card-alias">Hoba</span></h3>
+              <p class="cinema-credits">
+                Dir. Majid Al Ansari <span aria-hidden="true">/</span> Dark Sky Films
+                <span aria-hidden="true">/</span> 1h 37m
+              </p>
+              <p class="cinema-card-note">
+                In suburban Abu Dhabi, a wife and mother watches her husband bring home a pregnant
+                second wife, then becomes convinced that a malevolent presence has followed the new
+                arrival into the house. Majid Al Ansari's Arabic-language horror reaches US cinemas
+                after a festival run.
+              </p>
+              <p class="cinema-card-cast">
+                <span>Starring</span> Bdoor Mohammad, Jasem AlKharraz, Sarah Taibah, Iman Tarik
+              </p>
+              <p class="cinema-card-genre">Drama / Horror / Thriller</p>
+            </li>
+          </ul>
+
+          <p class="cinema-foot">
+            US theatrical release dates for the week of
+            <time datetime="2026-11-20">Friday 20 November 2026</time>. Credits and runtimes from
+            distributor listings and
+            <a href="https://www.boxofficemojo.com/calendar/2026-11-20/" target="_blank" rel="noopener noreferrer">Box Office Mojo</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="archive" id="the-list" aria-labelledby="film-list-title">
+        <div class="container-wide">
+          <header class="section-head archive-head">
+            <div>
+              <p class="section-label section-label-light" data-reveal>02 / The canon</p>
+              <h2 class="section-title section-title-light" id="film-list-title" data-reveal style="--delay: 50ms">
+                The full one hundred.
+              </h2>
+            </div>
+            <p class="archive-intro" data-reveal style="--delay: 100ms">
+              Every entry, from <strong>Jaws</strong> to <strong>Avatar</strong>. Search by title,
+              director or star; narrow by decade; save what you want to see next.
+            </p>
+          </header>
+        </div>
+
+        <div class="filter-dock" id="filterDock">
+          <div class="container-wide filter-dock-inner">
+            <label class="search-field" for="filmSearch">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+              <input
+                type="search"
+                id="filmSearch"
+                name="filmSearch"
+                placeholder="Search films, directors, cast…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd class="search-key" aria-hidden="true">/</kbd>
+              <button class="search-clear" type="button" id="searchClear" aria-label="Clear search" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </label>
+
+            <div class="decade-filters" id="decadeFilters" role="group" aria-label="Filter by decade"></div>
+
+            <div class="filter-selects">
+              <label class="select-field" for="genreFilter">
+                <span>Genre</span>
+                <select id="genreFilter">
+                  <option value="all">All genres</option>
+                </select>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg>
+              </label>
+              <button class="sort-button" type="button" id="sortToggle" aria-label="Sort by rank, descending">
+                <span class="sort-label">Rank</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M4 15l4 4 4-4M16 19V5M12 9l4-4 4 4" /></svg>
+              </button>
+              <div class="view-switch" role="group" aria-label="Choose layout">
+                <button class="view-button is-active" type="button" data-view="grid" aria-label="Grid view" aria-pressed="true">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><rect x="14" y="14" width="6" height="6" /></svg>
+                </button>
+                <button class="view-button" type="button" data-view="list" aria-label="List view" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container-wide archive-body">
+          <div class="results-bar">
+            <p class="results-count" id="resultsCount" aria-live="polite">Showing all 100 films</p>
+            <button class="reset-filters" type="button" id="resetFilters" hidden>Reset filters</button>
+          </div>
+
+          <div class="film-grid" id="filmGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-kicker">No films found</p>
+            <h3>Try a different angle.</h3>
+            <p>No titles match those filters. Reset the search or explore the whole list.</p>
+            <button class="button button-primary" type="button" data-reset-all>Show all 100 films</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews-callout" id="reviews" aria-labelledby="reviews-callout-title">
+        <span class="reviews-callout-watermark" aria-hidden="true">100</span>
+        <div class="container-wide reviews-callout-inner">
+          <div class="reviews-callout-heading">
+            <p class="section-label">03 / The reviews</p>
+            <h2 class="reviews-callout-title" id="reviews-callout-title" data-reveal>
+              One hundred films.<br /><em>One hundred arguments.</em>
+            </h2>
+          </div>
+          <div class="reviews-callout-copy" data-reveal style="--delay: 100ms">
+            <p>
+              Every entry in the countdown gets a full, original review — the case for the film,
+              the moment that seals it, and the verdict. Start with <strong>Jaws</strong> or follow
+              your own curiosity.
+            </p>
+            <a class="button reviews-callout-button" href="reviews/index.html">
+              Read all 100 reviews
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="tv-callout" id="tv" aria-labelledby="tv-callout-title">
+        <span class="tv-callout-scanlines" aria-hidden="true"></span>
+        <div class="container-wide tv-callout-inner">
+          <div class="tv-callout-heading">
+            <p class="section-label section-label-light" data-reveal>04 / The TV canon</p>
+            <h2 class="tv-callout-title" id="tv-callout-title" data-reveal style="--delay: 50ms">
+              The small screen.<br /><em>The same argument.</em>
+            </h2>
+            <p class="tv-callout-lede" data-reveal style="--delay: 100ms">
+              Fifty shows, ranked from <strong>The Sopranos</strong> to
+              <strong>The Prisoner</strong>. An original companion canon with its own notes,
+              decades and genres — and a search box for settling disputes.
+            </p>
+            <a class="button tv-callout-button" href="tv/index.html" data-reveal style="--delay: 150ms">
+              Explore the TV 50
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+
+          <aside class="tv-callout-panel" aria-label="TV 50 highlights" data-reveal style="--delay: 150ms">
+            <div class="tv-callout-panel-head">
+              <span><i aria-hidden="true"></i> Now showing</span>
+              <span>CH. 04</span>
+            </div>
+            <ol class="tv-callout-list">
+              <li>
+                <a class="tv-callout-item" href="tv/index.html#show-01">
+                  <span class="tv-callout-rank">01</span>
+                  <span class="tv-callout-copy">
+                    <strong>The Sopranos</strong>
+                    <small>HBO · 1999–2007</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="tv-callout-item" href="tv/index.html#show-02">
+                  <span class="tv-callout-rank">02</span>
+                  <span class="tv-callout-copy">
+                    <strong>The Wire</strong>
+                    <small>HBO · 2002–2008</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="tv-callout-item" href="tv/index.html#show-03">
+                  <span class="tv-callout-rank">03</span>
+                  <span class="tv-callout-copy">
+                    <strong>Breaking Bad</strong>
+                    <small>AMC · 2008–2013</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+            </ol>
+            <p class="tv-callout-panel-foot">
+              <span>50 shows</span>
+              <span>8 decades</span>
+              <span>24 networks</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="games-callout" id="games" aria-labelledby="games-callout-title">
+        <span class="games-callout-grid" aria-hidden="true"></span>
+        <div class="container-wide games-callout-inner">
+          <div class="games-callout-heading">
+            <p class="section-label" data-reveal>05 / The games canon</p>
+            <h2 class="games-callout-title" id="games-callout-title" data-reveal style="--delay: 50ms">
+              Press start.<br /><em>Argue forever.</em>
+            </h2>
+            <p class="games-callout-lede" data-reveal style="--delay: 100ms">
+              Twenty-five games, ranked from <strong>Ocarina of Time</strong> to
+              <strong>Outer Wilds</strong>. No console war, no review averages — just the games
+              that rewired how we play.
+            </p>
+            <a class="button games-callout-button" href="games/index.html" data-reveal style="--delay: 150ms">
+              Explore the Games 25
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+
+          <aside class="games-callout-panel" aria-label="Games 25 highlights" data-reveal style="--delay: 150ms">
+            <div class="games-callout-panel-head">
+              <span><i aria-hidden="true"></i> High scores</span>
+              <span>No. 01—25</span>
+            </div>
+            <ol class="games-callout-list">
+              <li>
+                <a class="games-callout-item" href="games/index.html#game-01">
+                  <span class="games-callout-rank">01</span>
+                  <span class="games-callout-copy">
+                    <strong>Ocarina of Time</strong>
+                    <small>Nintendo 64 · 1998</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="games-callout-item" href="games/index.html#game-02">
+                  <span class="games-callout-rank">02</span>
+                  <span class="games-callout-copy">
+                    <strong>Tetris</strong>
+                    <small>Electronika 60 / PC · 1984</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="games-callout-item" href="games/index.html#game-03">
+                  <span class="games-callout-rank">03</span>
+                  <span class="games-callout-copy">
+                    <strong>Super Mario Bros. 3</strong>
+                    <small>Nintendo Entertainment System · 1988</small>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+            </ol>
+            <p class="games-callout-panel-foot">
+              <span>1984–2023</span>
+              <span>5 decades</span>
+              <span>20 studios</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="numbers section-paper" id="numbers" aria-labelledby="numbers-title">
+        <div class="container">
+          <header class="section-head numbers-head">
+            <div>
+              <p class="section-label" data-reveal>06 / The data</p>
+              <h2 class="section-title" id="numbers-title" data-reveal style="--delay: 50ms">The shape of the canon.</h2>
+            </div>
+            <p class="section-head-aside" data-reveal style="--delay: 100ms">
+              What does a century of great cinema look like when you count it? The 2026 list leans
+              modern, but its roots run deep.
+            </p>
+          </header>
+
+          <div class="numbers-grid">
+            <div class="decade-chart-wrap" data-reveal>
+              <div class="chart-head">
+                <h3>Films by decade</h3>
+                <span>1940s — 2020s</span>
+              </div>
+              <div class="decade-chart" id="decadeChart" role="img" aria-label="Bar chart of films by decade"></div>
+            </div>
+
+            <div class="stat-stack">
+              <article class="stat-card stat-card-red" data-reveal>
+                <p>Most represented decade</p>
+                <strong>1990s</strong>
+                <span>21 films</span>
+              </article>
+              <article class="stat-card" data-reveal style="--delay: 60ms">
+                <p>Most represented director</p>
+                <strong>Spielberg</strong>
+                <span>7 films</span>
+              </article>
+              <article class="stat-card" data-reveal style="--delay: 120ms">
+                <p>Most credited leads</p>
+                <strong>Ford &amp; De Niro</strong>
+                <span>5 films each</span>
+              </article>
+              <article class="stat-card stat-card-outline" data-reveal style="--delay: 180ms">
+                <p>Films from 1990 onward</p>
+                <strong>64</strong>
+                <span>Of the full hundred</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="numbers-footer" data-reveal>
+            <p>
+              <span class="numbers-footer-rule" aria-hidden="true"></span>
+              The oldest film is <strong>Citizen Kane</strong> (1941). The newest is
+              <strong>Oppenheimer</strong> (2023). The most quoted? Still up for debate.
+            </p>
+            <p class="numbers-average">Average release year <strong>1994</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <p class="section-label section-label-light" data-reveal>07 / The small print</p>
+            <h2 id="about-title" data-reveal style="--delay: 50ms">A fan's field guide to the canon.</h2>
+          </div>
+          <div class="about-copy" data-reveal style="--delay: 100ms">
+            <p>
+              The Movie Geeks 100 is an independent editorial concept built around a reader-voted
+              poll of the 100 best movies of all time, published in November 2026. Rankings, titles
+              and primary credits follow that poll. The notes are our own short field guide to each
+              film.
+            </p>
+            <p>
+              This is an independent editorial project, not affiliated with the poll's publisher.
+              Film stills are used for editorial reference and remain the property of their
+              respective rights holders.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.empireonline.com/movies/features/best-movies-2/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit the source feature
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="next-film container" data-reveal>
+          <p class="next-film-kicker">Can't decide where to start?</p>
+          <button class="shuffle-large" type="button" data-random-film>
+            <span>Let the list decide</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.6-.9 3.5-2.1M14.5 9.1C15.4 7.9 16.1 7 17 7h3M17 14l3 3-3 3" /></svg>
+          </button>
+          <p>One random film. No algorithm. No excuses.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-wide footer-top">
+        <a class="brand brand-footer" href="#top" aria-label="The Movie Geeks Guide, back to top">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#top-ten">Top ten</a>
+          <a href="#the-list">Full list</a>
+          <a href="#cinema">In cinemas</a>
+          <a href="reviews/index.html">Reviews</a>
+          <a href="tv/index.html">TV 50</a>
+          <a href="games/index.html">Games 25</a>
+          <a href="#numbers">Numbers</a>
+          <a href="#about">About</a>
+        </nav>
+        <button class="back-to-top" type="button" data-back-to-top>
+          Back to top
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </button>
+      </div>
+      <div class="container-wide footer-bottom">
+        <p>© <span id="footerYear">2026</span> The Movie Geeks Guide. Independent editorial project.</p>
+        <p>Film ranking source: a reader-voted poll, November 2026. The Movie Geeks 50 and The Movie Geeks 25 are original editorial rankings.</p>
+      </div>
+    </footer>
+
+    <dialog class="film-dialog" id="filmDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-shell">
+        <div class="dialog-media">
+          <img id="dialogImage" src="" alt="" />
+          <div class="dialog-media-shade" aria-hidden="true"></div>
+          <span class="dialog-rank" id="dialogRank"></span>
+          <p class="dialog-media-caption">The Movie Geeks 100</p>
+        </div>
+
+        <article class="dialog-content">
+          <button class="dialog-close" type="button" id="dialogClose" aria-label="Close film details">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+
+          <div class="dialog-scroll">
+            <p class="dialog-kicker">Film canon ranking</p>
+            <h2 id="dialogTitle"></h2>
+            <p class="dialog-meta"><span id="dialogYear"></span><span aria-hidden="true">·</span><span id="dialogDirector"></span></p>
+            <p class="dialog-note" id="dialogNote"></p>
+
+            <div class="dialog-genres" id="dialogGenres"></div>
+
+            <dl class="dialog-credits">
+              <div>
+                <dt>Directed by</dt>
+                <dd id="dialogDirectorDetail"></dd>
+              </div>
+              <div>
+                <dt>Starring</dt>
+                <dd id="dialogCast"></dd>
+              </div>
+            </dl>
+
+            <div class="dialog-actions">
+              <a class="button button-primary dialog-review" id="dialogReview" href="reviews/index.html">
+                Read the full review
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+              <button class="button button-ghost dialog-save" type="button" id="dialogSave">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16l-5.5 3.5v-15Z" /></svg>
+                <span>Save to my list</span>
+              </button>
+              <a class="button button-ghost" id="dialogSource" href="#" target="_blank" rel="noopener noreferrer">
+                Source entry
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="dialog-nav">
+            <button type="button" class="dialog-step" id="dialogPrev">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" /></svg>
+              <span><small>Previous</small><strong id="prevTitle"></strong></span>
+            </button>
+            <span class="dialog-position" id="dialogPosition"></span>
+            <button type="button" class="dialog-step dialog-step-next" id="dialogNext">
+              <span><small>Next</small><strong id="nextTitle"></strong></span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">
+        The interactive list needs JavaScript. You can still read
+        <a href="https://www.empireonline.com/movies/features/best-movies-2/">the source countdown here</a>.
+      </div>
+    </noscript>
+
+    <script src="data/films.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

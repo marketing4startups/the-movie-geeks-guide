@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: the-movie-geeks-guide
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: .
+    envVars:
+      - key: NODE_VERSION
+        value: 22
