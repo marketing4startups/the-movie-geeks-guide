@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vote: your top five films — The Movie Geeks Guide</title>
+    <meta
+      name="description"
+      content="Rank your five favourite films from The Movie Geeks 100 and put them on the readers' leaderboard. First place earns five points, fifth earns one."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vote: your top five films — The Movie Geeks Guide" />
+    <meta
+      property="og:description"
+      content="Pick five films. Put them in order. The readers' leaderboard starts at zero while the editorial 100 stays exactly as it is."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="vote.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Vote: your top five films — The Movie Geeks Guide",
+        "description": "A readers' ballot ranking five films from The Movie Geeks 100.",
+        "isPartOf": { "@type": "WebSite", "name": "The Movie Geeks Guide" },
+        "about": { "@type": "ItemList", "name": "The Movie Geeks 100" }
+      }
+    </script>
+  </head>
+  <body class="vote-page">
+    <a class="skip-link" href="#ballot">Skip to the ballot</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner container-wide">
+        <a class="brand" href="../index.html" aria-label="The Movie Geeks Guide, home">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+          <a href="../index.html#top-ten"><span>01</span> The top ten</a>
+          <a href="../index.html#the-list"><span>02</span> The full list</a>
+          <a href="../reviews/index.html"><span>03</span> Reviews</a>
+          <a href="../tv/index.html"><span>04</span> TV 50</a>
+          <a href="../games/index.html"><span>05</span> Games 25</a>
+          <a href="../index.html#numbers"><span>06</span> By the numbers</a>
+          <a href="index.html" class="is-active" aria-current="page"><span>07</span> Vote</a>
+        </nav>
+
+        <div class="header-tools">
+          <a class="watchlist-shortcut vote-header-back" href="../index.html#the-list" aria-label="Back to the full list">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" /></svg>
+            <span class="watchlist-shortcut-label">The 100</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+            <span class="menu-label">Menu</span>
+            <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="vote-hero" aria-labelledby="vote-hero-title">
+        <div class="vote-hero-grid" aria-hidden="true"></div>
+        <div class="vote-hero-glow" aria-hidden="true"></div>
+        <div class="container-wide vote-hero-inner">
+          <div class="vote-hero-copy">
+            <p class="vote-kicker"><span>The Movie Geeks 100</span> · The readers' vote</p>
+            <h1 class="vote-hero-title" id="vote-hero-title">Your five.<br /><em>Your ranking.</em></h1>
+            <p class="vote-hero-lede">
+              Pick five films from the 100, put them in order, and put them on the readers'
+              leaderboard. The editorial canon stays exactly as it is — this is the argument
+              underneath it.
+            </p>
+            <div class="vote-hero-actions">
+              <a class="button button-primary" href="#ballot">
+                Build your ballot
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+              <a class="button button-ghost" href="#leaderboard">See the leaderboard</a>
+            </div>
+            <div class="vote-hero-foot">
+              <span>5 picks</span>
+              <span>5–4–3–2–1 points</span>
+              <span>One ballot per browser</span>
+            </div>
+          </div>
+
+          <aside class="vote-hero-ticket" aria-hidden="true">
+            <div class="vote-ticket-head">
+              <span>Readers' ballot</span>
+              <span>No. 001</span>
+            </div>
+            <ol class="vote-ticket-slots">
+              <li><span>1st</span><strong>Your number one</strong><em>5 pts</em></li>
+              <li><span>2nd</span><strong>Your runner-up</strong><em>4 pts</em></li>
+              <li><span>3rd</span><strong>The bronze</strong><em>3 pts</em></li>
+              <li><span>4th</span><strong>Still essential</strong><em>2 pts</em></li>
+              <li><span>5th</span><strong>The final cut</strong><em>1 pt</em></li>
+            </ol>
+            <div class="vote-ticket-foot">
+              <span>100 films</span>
+              <span>Your top five</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="vote-stage" id="ballot" aria-labelledby="ballot-title">
+        <div class="container-wide">
+          <header class="vote-stage-head">
+            <div>
+              <p class="section-label">01 / The ballot</p>
+              <h2 class="vote-stage-title" id="ballot-title">Pick five.<br /><em>Order matters.</em></h2>
+            </div>
+            <p class="vote-stage-aside">
+              Search all 100 films and add them in the order you want them ranked. First place
+              earns five points, fifth earns one. Reorder with the arrows before you cast it.
+            </p>
+          </header>
+
+          <div class="vote-layout" id="voteLayout">
+            <aside class="vote-ballot-card" aria-label="Your ballot">
+              <div class="vote-ballot-head">
+                <span>Your ballot</span>
+                <span id="voteCount">0 / 5</span>
+              </div>
+
+              <ol class="vote-slots" id="voteSlots"></ol>
+
+              <div class="vote-ballot-meta">
+                <p>1st = 5 pts <span aria-hidden="true">/</span> 5th = 1 pt</p>
+                <button class="vote-clear" id="voteClear" type="button" hidden>Clear ballot</button>
+              </div>
+
+              <button class="vote-submit" id="voteSubmit" type="button" disabled>
+                Cast my ballot
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </button>
+              <p class="vote-status" id="voteStatus" role="status" aria-live="polite"></p>
+              <p class="vote-privacy">No account, no email. One ballot per browser.</p>
+            </aside>
+
+            <div class="vote-picker">
+              <div class="vote-picker-toolbar">
+                <label class="vote-search" for="voteFilmSearch">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+                  <input
+                    type="search"
+                    id="voteFilmSearch"
+                    name="voteFilmSearch"
+                    placeholder="Search films, directors, cast…"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button class="vote-search-clear" id="voteSearchClear" type="button" aria-label="Clear search" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                  </button>
+                </label>
+                <p class="vote-picker-count" id="votePickerCount" aria-live="polite">100 films</p>
+              </div>
+
+              <ol class="vote-film-list" id="voteFilmList" aria-label="The Movie Geeks 100"></ol>
+              <p class="vote-picker-empty" id="voteEmpty" hidden>
+                No films match that search. <button type="button" id="voteResetSearch">Show all 100</button>
+              </p>
+              <p class="vote-picker-error" id="voteLoadError" hidden>
+                The film list could not be loaded. Refresh the page to try again.
+              </p>
+            </div>
+          </div>
+
+          <div class="vote-receipt" id="voteReceipt" hidden>
+            <div class="vote-receipt-head">
+              <div>
+                <p class="section-label">Ballot received</p>
+                <h2>Your five<br /><em>are in.</em></h2>
+              </div>
+              <div class="vote-receipt-stamp">
+                <span>Receipt</span>
+                <strong id="voteReceiptCode">MGG-0000</strong>
+                <small id="voteReceiptDate"></small>
+              </div>
+            </div>
+            <ol class="vote-receipt-picks" id="voteReceiptPicks"></ol>
+            <div class="vote-receipt-actions">
+              <a class="button vote-receipt-button" href="#leaderboard">
+                See the leaderboard
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+              </a>
+              <a class="text-link" href="../index.html#the-list">Back to the 100</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vote-board" id="leaderboard" aria-labelledby="vote-board-title">
+        <div class="container-wide">
+          <header class="vote-board-head">
+            <div>
+              <p class="section-label section-label-light">02 / The readers' leaderboard</p>
+              <h2 class="vote-board-title" id="vote-board-title">The readers'<br /><em>cut.</em></h2>
+            </div>
+            <div class="vote-board-meta">
+              <span id="voteBoardTotal">No ballots yet</span>
+              <span id="voteBoardUpdated">Waiting for the first vote</span>
+            </div>
+          </header>
+
+          <div class="vote-board-table">
+            <div class="vote-board-columns" aria-hidden="true">
+              <span>Rank</span>
+              <span>Film</span>
+              <span>Points</span>
+              <span>No. 1s</span>
+            </div>
+            <ol class="vote-board-list" id="voteBoardList" aria-live="polite"></ol>
+            <p class="vote-board-empty" id="voteBoardEmpty">
+              No ballots have been cast yet. The first vote is yours.
+            </p>
+            <p class="vote-board-error" id="voteBoardError" hidden>
+              The leaderboard is waking up. <button type="button" id="voteBoardRetry">Try again</button>
+            </p>
+          </div>
+
+          <p class="vote-board-note">
+            Top 20 only. Ties are settled by first-place votes, then by how many ballots a film
+            appears on. This board is separate from the editorial Movie Geeks 100.
+          </p>
+        </div>
+      </section>
+
+      <section class="vote-rules" aria-labelledby="vote-rules-title">
+        <div class="container-wide">
+          <header class="vote-rules-head">
+            <p class="section-label">03 / The rules</p>
+            <h2 id="vote-rules-title">Simple. Public.<br /><em>Separate.</em></h2>
+          </header>
+          <div class="vote-rules-grid">
+            <article>
+              <span>01</span>
+              <h3>Pick five</h3>
+              <p>Choose five films from the 100. No more, no fewer. Every film can appear only once on a ballot.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Order matters</h3>
+              <p>First place gets five points, second gets four, down to one point for fifth. The readers' leaderboard adds them up.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>The 100 stays</h3>
+              <p>The editorial ranking, reviews and deep links do not change. The vote is a second argument, with its own leaderboard.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-wide footer-top">
+        <a class="brand" href="../index.html" aria-label="The Movie Geeks Guide, home">
+          <span class="brand-mark" aria-hidden="true">MGG</span>
+          <span class="brand-type">The Movie Geeks <strong>Guide</strong></span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../index.html#top-ten">Top ten</a>
+          <a href="../index.html#the-list">Full list</a>
+          <a href="../index.html#cinema">In cinemas</a>
+          <a href="../reviews/index.html">Reviews</a>
+          <a href="../tv/index.html">TV 50</a>
+          <a href="../games/index.html">Games 25</a>
+          <a href="index.html">Vote</a>
+          <a href="../index.html#numbers">Numbers</a>
+          <a href="../index.html#about">About</a>
+        </nav>
+        <button class="back-to-top" type="button" data-back-to-top>
+          Back to top
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </button>
+      </div>
+      <div class="container-wide footer-bottom">
+        <p>© 2026 The Movie Geeks Guide. Independent editorial project.</p>
+        <p>Readers' ballots are stored anonymously. The Movie Geeks 100 remains an editorial ranking.</p>
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="vote.js"></script>
+  </body>
+</html>

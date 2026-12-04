@@ -95,7 +95,7 @@ const header = () => `
           <a href="../tv/index.html"><span>04</span> TV 50</a>
           <a href="index.html" class="is-active" aria-current="page"><span>05</span> Games 25</a>
           <a href="../index.html#numbers"><span>06</span> By the numbers</a>
-          <a href="../index.html#about"><span>07</span> About the list</a>
+          <a href="../vote/index.html"><span>07</span> Vote</a>
         </nav>
 
         <div class="header-tools">
@@ -125,6 +125,7 @@ const footer = () => `
           <a href="../reviews/index.html">Reviews</a>
           <a href="../tv/index.html">TV 50</a>
           <a href="index.html">Games 25</a>
+          <a href="../vote/index.html">Vote</a>
           <a href="../index.html#numbers">Numbers</a>
           <a href="../index.html#about">About</a>
         </nav>

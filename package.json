@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
+    "dev:api": "node --watch api/server.mjs",
+    "start:api": "node api/server.mjs",
     "build:films": "node scripts/build-films.mjs",
     "build:reviews": "node scripts/build-reviews.mjs",
     "build:tv": "node scripts/build-tv.mjs",
@@ -18,6 +20,8 @@
     "check:quiz": "node scripts/check-quiz.mjs",
     "check:games": "node scripts/check-games.mjs",
     "check:cinema": "node scripts/check-cinema.mjs",
-    "check": "node scripts/check-reviews.mjs && node scripts/check-tv.mjs && node scripts/check-quiz.mjs && node scripts/check-games.mjs && node scripts/check-cinema.mjs"
+    "check:vote": "node scripts/check-vote.mjs",
+    "check:api": "node --test api/test.mjs",
+    "check": "node scripts/check-reviews.mjs && node scripts/check-tv.mjs && node scripts/check-quiz.mjs && node scripts/check-games.mjs && node scripts/check-cinema.mjs && node scripts/check-vote.mjs && node --test api/test.mjs"
   }
 }

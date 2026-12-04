@@ -101,8 +101,8 @@ if (html) {
     'Games page nav does not place Games 25 at position 05',
   );
   check(
-    /<a href="\.\.\/index\.html#about"><span>07<\/span> About the list<\/a>/.test(html),
-    'Games page nav does not end with About the list at position 07',
+    /<a href="\.\.\/vote\/index\.html"><span>07<\/span> Vote<\/a>/.test(html),
+    'Games page nav does not end with Vote at position 07',
   );
 
   const boardRows = [...html.matchAll(/class="games-board-link"/g)].length;

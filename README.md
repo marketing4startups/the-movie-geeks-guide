@@ -2,9 +2,9 @@
 
 **Live site:** <https://the-movie-geeks-guide.onrender.com>
 
-An interactive, static field guide to a reader-voted canon of the 100 greatest movies of all time — plus an original review for every film, companion rankings of the 50 greatest TV shows and 25 greatest games, a mood-based TV quiz and a weekly new-in-cinemas bulletin.
+An interactive, static field guide to a reader-voted canon of the 100 greatest movies of all time — plus an original review for every film, companion rankings of the 50 greatest TV shows and 25 greatest games, a mood-based TV quiz, a weekly new-in-cinemas bulletin and a separate readers' vote.
 
-The site is dependency-free: plain HTML, CSS and JavaScript, with a small Node server for local preview and build scripts for the generated pages.
+The public pages are dependency-free: plain HTML, CSS and JavaScript, with a small Node server for local preview and build scripts for the generated pages. The readers' vote adds a small Node API with one runtime dependency, `pg`, for Render Postgres.
 
 ## What's inside
 
@@ -15,6 +15,7 @@ The site is dependency-free: plain HTML, CSS and JavaScript, with a small Node s
 - **The TV 50** — an original companion canon of 50 television shows at `tv/index.html`, with a top-ten showcase, a searchable and filterable full ranking, decade chips, genre filtering, a random-show button and a broadcast-inspired design.
 - **The TV mood matcher** — a six-question quiz at `tv/quiz/index.html` that recommends three shows from the TV 50 across eight mood profiles, with shareable result URLs.
 - **The Games 25** — an original companion canon of 25 games at `games/index.html`, with an arcade high-score top ten, a searchable and filterable full ranking, decade chips, genre filtering, a random-game button and shareable deep links.
+- **The readers' vote** — a separate public ballot at `vote/` where readers rank five films from the 100. First place earns five points, fifth earns one, and the readers' leaderboard is kept apart from the editorial canon.
 - **New in cinemas** — a weekly bulletin on the main page covering five current US theatrical releases, with a lead review, cast and credit details, and a ticket-stub layout.
 
 ## Run it locally
@@ -26,9 +27,18 @@ node server.mjs
 
 Open <http://localhost:4173>.
 
-The server has no dependencies. Node 18 or newer is recommended.
+The server has no dependencies. Node 20 or newer is recommended for the vote API; the static server itself works on Node 18 or newer.
 
-> Serve the folder through the included server rather than opening the HTML files directly. Review, TV, quiz and games pages use relative asset paths and are designed to work at `reviews/<film>.html`, `tv/index.html`, `tv/quiz/index.html` and `games/index.html`.
+To run the readers' vote locally, start the API in a second terminal:
+
+```bash
+cd empire-100
+npm run start:api
+```
+
+The API listens on <http://localhost:4174> and uses an in-memory store when `DATABASE_URL` is not set. The vote page is at <http://localhost:4173/vote/>. Restarting the API clears local ballots; production uses Render Postgres.
+
+> Serve the folder through the included server rather than opening the HTML files directly. Review, TV, quiz, games and vote pages use relative asset paths and are designed to work at `reviews/<film>.html`, `tv/index.html`, `tv/quiz/index.html`, `games/index.html` and `vote/index.html`.
 
 ## Build the content
 
@@ -45,9 +55,11 @@ node scripts/check-tv.mjs
 node scripts/check-quiz.mjs
 node scripts/check-games.mjs
 node scripts/check-cinema.mjs
+node scripts/check-vote.mjs
+node --test api/test.mjs
 ```
 
-The same commands are available as `npm run build:films`, `npm run build:reviews`, `npm run build:tv`, `npm run build:quiz`, `npm run build:games`, `npm run build`, `npm run check:reviews`, `npm run check:tv`, `npm run check:quiz`, `npm run check:games`, `npm run check:cinema` and `npm run check`.
+The same commands are available as `npm run build:films`, `npm run build:reviews`, `npm run build:tv`, `npm run build:quiz`, `npm run build:games`, `npm run build`, `npm run check:reviews`, `npm run check:tv`, `npm run check:quiz`, `npm run check:games`, `npm run check:cinema`, `npm run check:vote`, `npm run check:api` and `npm run check`.
 
 | Command | What it does |
 | --- | --- |
@@ -61,6 +73,8 @@ The same commands are available as `npm run build:films`, `npm run build:reviews
 | `node scripts/check-quiz.mjs` | Verifies the quiz data, balanced moods, curated picks, share URLs, generated markup, script syntax and deep links. |
 | `node scripts/check-games.mjs` | Verifies 25 games, the top-ten high-score table, the full list, filters, JSON-LD, navigation and local links. |
 | `node scripts/check-cinema.mjs` | Verifies the weekly cinema section has a lead plus four cards, one shared release date, a matching week label and a footer link. |
+| `node scripts/check-vote.mjs` | Verifies the vote page, five-slot ballot, searchable picker, receipt, empty leaderboard, API wiring, navigation and local links. |
+| `node --test api/test.mjs` | Runs the vote API tests: validation, 5-4-3-2-1 scoring, duplicate receipts, rate limiting, CORS and results. |
 
 ## Structure
 
@@ -86,9 +100,20 @@ empire-100/
 │  ├─ index.html            Generated Games 25 page
 │  ├─ games.css             Games page design and responsive layout
 │  └─ games.js              Games search, filters, random game, URL sync and menu behaviour
+├─ vote/
+│  ├─ index.html            Readers' vote page and five-slot ballot
+│  ├─ vote.css              Vote page design and responsive layout
+│  ├─ vote.js               Ballot, receipt and leaderboard client logic
+│  └─ config.js             Local/production vote API base URL
+├─ api/
+│  ├─ server.mjs            HTTP API, CORS, routing and rate limiting
+│  ├─ store.mjs             Memory and Postgres stores, schema and scoring queries
+│  ├─ validation.mjs        Ballot/token validation and receipt formatting
+│  ├─ test.mjs              API and store tests
+│  └─ package.json          API dependencies and scripts
 ├─ data/
 │  ├─ reviews.js            Original review copy, keyed by rank
-│  ├─ films.json            Generated film dataset
+│  ├─ films.json            Generated film dataset, also used by the vote picker
 │  ├─ films.js              Browser-ready film dataset
 │  ├─ tv-shows.js           Original TV 50 data and editorial notes
 │  ├─ tv-quiz.js            Quiz questions, mood profiles and curated picks
@@ -104,8 +129,10 @@ empire-100/
 │  ├─ check-quiz.mjs
 │  ├─ check-games.mjs
 │  ├─ check-cinema.mjs
+│  ├─ check-vote.mjs
 │  └─ screenshot.mjs        Optional Edge screenshot helper used for QA
 ├─ assets/                  Fonts, stills and favicon
+├─ render.yaml              Static site, vote API and Postgres blueprint
 └─ server.mjs               Dependency-free local static server
 ```
 
@@ -199,6 +226,28 @@ Keep exactly 25 entries with unique ranks from 1 to 25, then run `node scripts/b
 
 Every full-list row has an anchor (`#game-01` through `#game-25`). The high-score top ten links down to those rows, and the main-page games callout highlights the top three with deep links. Keep these links in sync if ranks change.
 
+## The readers' vote
+
+The vote lives at `vote/index.html` and is deliberately separate from the editorial 100. Readers pick exactly five films from the canon, in order. First place scores five points, second four, third three, fourth two and fifth one. The leaderboard shows the top 20; ties are settled by first-place votes, then by the number of ballots a film appears on, then by its editorial rank. The board starts empty and is never seeded with invented ballots.
+
+A browser keeps an anonymous UUID in `localStorage`, so a second submission from the same browser returns the original receipt and picks instead of creating a duplicate. The API also HMAC-hashes the client IP with `IP_HASH_SALT` and limits each IP to five ballots per 24 hours. There are no accounts, names or email addresses.
+
+### API
+
+The vote API is a small Node service in `api/`. It uses an in-memory store when `DATABASE_URL` is absent and Render Postgres otherwise.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Reports API and storage health. |
+| `GET` | `/api/results?limit=20` | Returns total ballots and the top 20 scored films. |
+| `POST` | `/api/vote` | Accepts `{ "token": "<uuid>", "picks": [rank1, rank2, rank3, rank4, rank5] }`. |
+
+`POST /api/vote` returns `201` with a receipt for a new ballot, `200` with the original receipt for a duplicate token, `400` for invalid input, `415` for a non-JSON body, `429` when the IP limit is reached and `403` for a disallowed browser origin. The receipt code is derived from the ballot ID; it is not a secret.
+
+The client reads its API base URL from `vote/config.js`. Local development uses `http://localhost:4174`; production uses `https://mgg-vote-api.onrender.com`. If Render assigns a different API hostname, update `vote/config.js` and redeploy the static site.
+
+Run the API tests with `npm run check:api` (or `cd api && npm test`). The tests cover validation, 5-4-3-2-1 scoring, duplicate receipts, rate limiting, CORS, results and health.
+
 ## The weekly cinema list
 
 The "New in cinemas this week" bulletin lives in `index.html` under `#cinema`. It is hand-curated rather than generated: one lead release plus four supporting cards, all opening in US cinemas on the same Friday.
@@ -215,22 +264,35 @@ Keep every `<time>` release value on the same date, then run `node scripts/check
 
 ## Deploy to Render
 
-The site is a static site with a generated build. Render can build and publish it directly from GitHub.
+The site is a static site with a generated build, plus a small Node API and Render Postgres for the readers' vote. `render.yaml` defines all three resources:
 
-1. Push this folder to a GitHub repository.
-2. In Render, choose **New → Blueprint** and point it at the repository. The included `render.yaml` creates a static site with:
-   - build command: `npm run build`
-   - publish path: `.`
-3. Alternatively, create a **Static Site** manually with the same build command and publish path.
-4. No runtime environment variables are required.
+- `the-movie-geeks-guide` — static site, build command `npm run build`, publish path `.`
+- `mgg-vote-api` — Node web service in `api/`, build command `npm ci`, start command `npm start`, health check `/api/health`
+- `mgg-votes` — free Render Postgres, connected to the API through `DATABASE_URL`
 
-`npm run build` regenerates the film data, all 100 review pages, the TV page, the quiz page and the games page. The site needs no Node runtime once published.
+1. Push this folder to the GitHub repository.
+2. In Render, choose **New → Blueprint** and point it at the repository.
+3. Apply the Blueprint. Render creates the static site, API and database, generates `IP_HASH_SALT`, and wires `DATABASE_URL` automatically.
+4. Confirm the API URL in the Render dashboard. The checked-in production value is `https://mgg-vote-api.onrender.com`; if Render assigned a different hostname, update `vote/config.js` and redeploy the static site.
+5. Open `/vote/` on the live site and cast a test ballot. Then check `/api/health` and `/api/results?limit=20` on the API hostname.
+
+The API's `SITE_ORIGIN` is set to `https://the-movie-geeks-guide.onrender.com`. Add a comma-separated entry if the site gets another origin, such as a custom domain. The API rejects browser requests from origins that are not listed.
+
+### Free-plan caveats
+
+- **Free Postgres expires 30 days after creation.** Upgrade the `mgg-votes` database to a paid plan before the expiry date or the ballots will be lost. The Blueprint comment repeats this warning.
+- Render allows one active free Postgres database per workspace. If Blueprint creation reports that the limit is reached, remove the old free database or switch `mgg-votes` to a paid plan.
+- Free web services spin down after 15 minutes idle and take about a minute to wake. The vote client waits up to 90 seconds for the API, so the first request after a quiet period can be slow.
+- The API's in-memory fallback is for local development only. Production ballots are stored in Postgres.
+
+`npm run build` regenerates the film data, all 100 review pages, the TV page, the quiz page and the games page. The static site needs no Node runtime once published; the API runs separately.
 
 ## Source and attribution
 
 - Film ranking: a reader-voted poll of the 100 best movies of all time, updated November 2026.
 - TV ranking: an original editorial ranking created for this project.
 - Games ranking: an original editorial ranking created for this project.
+- Readers' vote: anonymous public ballots with a separate leaderboard; the editorial 100 is unchanged.
 - Cinema release dates and credits are checked against Box Office Mojo's release calendar and distributor listings.
 - Film stills are used for illustrative/editorial purposes.
 - All reviews, TV notes, quiz copy, games notes and site copy in this project are original editorial work.

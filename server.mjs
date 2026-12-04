@@ -24,7 +24,8 @@ const mime = {
 const server = http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
-    const requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+    let requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+    if (requested.endsWith('/')) requested += 'index.html';
     const filePath = path.resolve(root, `.${requested}`);
 
     if (!filePath.startsWith(`${root}${path.sep}`)) {

@@ -95,8 +95,8 @@ if (html) {
     'TV page nav does not link to Games 25 at position 05',
   );
   check(
-    /<a href="\.\.\/index\.html#about"><span>07<\/span> About the list<\/a>/.test(html),
-    'TV page nav does not end with About the list at position 07',
+    /<a href="\.\.\/vote\/index\.html"><span>07<\/span> Vote<\/a>/.test(html),
+    'TV page nav does not end with Vote at position 07',
   );
 
   const primeCards = [...html.matchAll(/class="tv-prime-card/g)].length;
