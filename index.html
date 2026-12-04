@@ -202,8 +202,8 @@
             </div>
             <div class="section-head-aside" data-reveal style="--delay: 100ms">
               <p>
-                The summit of the countdown. Ten films that have shaped the way we watch, quote and
-                argue about movies.
+                The published reader-poll top ten. Build your own ballot below; it will reorder your
+                list on this device, without changing the shared ranking.
               </p>
               <div class="carousel-controls">
                 <button class="circle-button" type="button" id="topPrev" aria-label="Scroll top ten left">
@@ -219,6 +219,35 @@
           <div class="top-ten-track" id="topTenTrack" tabindex="0" aria-label="Top ten films, horizontally scrollable">
           </div>
           <p class="scroll-hint">Drag or scroll sideways <span aria-hidden="true">→</span></p>
+
+          <section class="ballot-panel" aria-labelledby="ballot-title">
+            <div class="ballot-heading">
+              <div>
+                <p class="section-label">Your picks / saved on this device</p>
+                <h3 id="ballot-title">Build your Top 10.</h3>
+                <p class="ballot-intro">
+                  Choose up to ten films, then move them into your order. Saving puts your picks
+                  first in your personal full-list view. This is not a shared poll.
+                </p>
+              </div>
+              <p class="ballot-count" id="ballotCount">0 / 10 selected</p>
+            </div>
+            <ol class="ballot-list" id="ballotList" aria-label="Your Top 10 ballot"></ol>
+            <p class="ballot-empty" id="ballotEmpty">
+              Your ballot is empty. Add films from the cards below or open a film for details.
+            </p>
+            <div class="ballot-actions">
+              <button class="button button-primary" type="button" id="ballotSave" disabled>
+                Save my ballot on this device
+              </button>
+              <button class="button button-ghost" type="button" id="ballotWithdraw" hidden>
+                Withdraw saved ballot
+              </button>
+              <p class="ballot-status" id="ballotStatus" role="status" aria-live="polite">
+                Your ballot has not been submitted.
+              </p>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -393,7 +422,8 @@
             </div>
             <p class="archive-intro" data-reveal style="--delay: 100ms">
               Every entry, from <strong>Jaws</strong> to <strong>Avatar</strong>. Search by title,
-              director or star; narrow by decade; save what you want to see next.
+              director or star; narrow by decade; save what you want to see next. Your submitted
+              Top 10 appears first in this list on this device.
             </p>
           </header>
         </div>
@@ -779,6 +809,9 @@
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16l-5.5 3.5v-15Z" /></svg>
                 <span>Save to my list</span>
               </button>
+              <button class="button button-ghost dialog-ballot" type="button" data-ballot-toggle aria-pressed="false">
+                Add to my Top 10
+              </button>
               <a class="button button-ghost" id="dialogSource" href="#" target="_blank" rel="noopener noreferrer">
                 Source entry
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
@@ -811,6 +844,6 @@
     </noscript>
 
     <script src="data/films.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

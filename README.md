@@ -9,7 +9,8 @@ The site is dependency-free: plain HTML, CSS and JavaScript, with a small Node s
 ## What's inside
 
 - **The countdown** — the complete 100-film ranking, a top-ten showcase and a stats section breaking down the canon by decade, director and genre.
-- **The archive** — searchable, filterable film cards with a saved watchlist and film-detail dialogs.
+- **Your Top 10 ballot** — choose and order up to ten films. Saving a ballot on this device puts those picks first in your personal archive listing; it does not change the published ranking or count votes from other visitors.
+- **The archive** — searchable, filterable film cards with a saved watchlist, Top 10 ballot controls and film-detail dialogs.
 - **The reviews** — 100 original review pages, one per film, each with an essay, "The moment", "The verdict", film credits and previous/next navigation.
 - **The review index** — every review in one place, with search, decade filters, a random-review button and an empty state.
 - **The TV 50** — an original companion canon of 50 television shows at `tv/index.html`, with a top-ten showcase, a searchable and filterable full ranking, decade chips, genre filtering, a random-show button and a broadcast-inspired design.
@@ -47,7 +48,7 @@ node scripts/check-games.mjs
 node scripts/check-cinema.mjs
 ```
 
-The same commands are available as `npm run build:films`, `npm run build:reviews`, `npm run build:tv`, `npm run build:quiz`, `npm run build:games`, `npm run build`, `npm run check:reviews`, `npm run check:tv`, `npm run check:quiz`, `npm run check:games`, `npm run check:cinema` and `npm run check`.
+The same commands are available as `npm run build:films`, `npm run build:reviews`, `npm run build:tv`, `npm run build:quiz`, `npm run build:games`, `npm run build`, `npm run check:reviews`, `npm run check:voting`, `npm run check:tv`, `npm run check:quiz`, `npm run check:games`, `npm run check:cinema` and `npm run check`.
 
 | Command | What it does |
 | --- | --- |
@@ -57,6 +58,7 @@ The same commands are available as `npm run build:films`, `npm run build:reviews
 | `node scripts/build-tv-quiz.mjs` | Rebuilds `tv/quiz/index.html` from `data/tv-quiz.js` and validates the scoring data. |
 | `node scripts/build-games.mjs` | Rebuilds `games/index.html` from `data/games.js`. |
 | `node scripts/check-reviews.mjs` | Verifies 100 films/reviews, unique ranks, index cards, local assets and links, and the previous/next chain. |
+| `node scripts/check-voting.mjs` | Verifies ballot limits, validation, ordering, and the device-local UI contract. |
 | `node scripts/check-tv.mjs` | Verifies 50 TV shows, the top-ten cards, the full list, filters, quiz links, JSON-LD, navigation and local links. |
 | `node scripts/check-quiz.mjs` | Verifies the quiz data, balanced moods, curated picks, share URLs, generated markup, script syntax and deep links. |
 | `node scripts/check-games.mjs` | Verifies 25 games, the top-ten high-score table, the full list, filters, JSON-LD, navigation and local links. |
@@ -87,6 +89,7 @@ empire-100/
 │  ├─ games.css             Games page design and responsive layout
 │  └─ games.js              Games search, filters, random game, URL sync and menu behaviour
 ├─ data/
+│  ├─ ballot.js             Top 10 ballot validation and personal-list ordering
 │  ├─ reviews.js            Original review copy, keyed by rank
 │  ├─ films.json            Generated film dataset
 │  ├─ films.js              Browser-ready film dataset
@@ -108,6 +111,19 @@ empire-100/
 ├─ assets/                  Fonts, stills and favicon
 └─ server.mjs               Dependency-free local static server
 ```
+
+## Voting and shared results
+
+The Top 10 ballot is deliberately stored in the visitor's browser (`localStorage`). Visitors can
+choose up to ten of the existing films, reorder their picks, save or update their ballot, and have
+those picks promoted in their own archive. They can also withdraw it. The published reader-poll
+ranking stays unchanged, and the site does not display a cross-visitor vote count or claim that a
+local ballot was received by the site.
+
+The current Render deployment is configured as a static site, with no voting API or shared
+database. A genuine community-wide poll therefore needs a separately configured backend and
+durable vote store before submissions can safely affect everyone's ranking. The local ballot is a
+usable personal preview, not a substitute or simulated tally for that service.
 
 ## Writing and editing reviews
 
