@@ -28,6 +28,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
   let ballotLoadFailed = false;
   let savedBallot = loadBallot();
   let ballotDraft = [...savedBallot];
+  let ballotNotice = '';
   let toastTimer = 0;
   let lastFocus = null;
 
@@ -77,6 +78,11 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     ballotSave: $('#ballotSave'),
     ballotWithdraw: $('#ballotWithdraw'),
     ballotStatus: $('#ballotStatus'),
+    ballotAddForm: $('#ballotAddForm'),
+    ballotFilmSearch: $('#ballotFilmSearch'),
+    ballotFilmOptions: $('#ballotFilmOptions'),
+    ballotAddButton: $('#ballotAddButton'),
+    ballotAddHint: $('#ballotAddHint'),
   };
 
   const pad = (number, length = 3) => String(number).padStart(length, '0');
@@ -108,6 +114,17 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>';
   const iconBookmark =
     '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15L12 16l-5.5 3.5v-15Z" /></svg>';
+
+  const ballotFilmByLabel = new Map();
+  const ballotFilmTitleCounts = new Map();
+  films.forEach((film) => {
+    const label = `${film.title} (${film.year})`;
+    ballotFilmByLabel.set(normalize(label), film);
+    const title = normalize(film.title);
+    ballotFilmTitleCounts.set(title, (ballotFilmTitleCounts.get(title) || 0) + 1);
+    if (ballotFilmTitleCounts.get(title) === 1) ballotFilmByLabel.set(title, film);
+    else ballotFilmByLabel.delete(title);
+  });
 
   function loadWatchlist() {
     try {
@@ -175,6 +192,12 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     const fragment = document.createDocumentFragment();
     fragment.append(group.cloneNode(true), group);
     el.ticker.replaceChildren(fragment);
+  }
+
+  function buildBallotFilmOptions() {
+    el.ballotFilmOptions.innerHTML = films
+      .map((film) => `<option value="${escapeHTML(film.title)} (${film.year})"></option>`)
+      .join('');
   }
 
   function buildTopTen() {
@@ -490,7 +513,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
         return `
           <li class="ballot-item">
             <span class="ballot-position">${pad(index + 1, 2)}</span>
-            <span class="ballot-film-title">${escapeHTML(film.title)} <small>${film.year}</small></span>
+            <span class="ballot-film-title" data-ballot-title="${rank}" tabindex="-1">${escapeHTML(film.title)} <small>${film.year}</small></span>
             <div class="ballot-item-actions">
               <button type="button" data-ballot-move="-1" data-ballot-rank="${rank}" aria-label="Move ${escapeHTML(film.title)} up" ${index === 0 ? 'disabled' : ''}>Move up</button>
               <button type="button" data-ballot-move="1" data-ballot-rank="${rank}" aria-label="Move ${escapeHTML(film.title)} down" ${index === ballotDraft.length - 1 ? 'disabled' : ''}>Move down</button>
@@ -506,9 +529,12 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     updateBallotUI();
   }
 
+  function hasBallotChanges() {
+    return ballotDraft.length !== savedBallot.length || ballotDraft.some((rank, index) => rank !== savedBallot[index]);
+  }
+
   function updateBallotUI() {
-    const hasChanges =
-      ballotDraft.length !== savedBallot.length || ballotDraft.some((rank, index) => rank !== savedBallot[index]);
+    const hasChanges = hasBallotChanges();
     const selected = new Set(ballotDraft);
 
     el.ballotCount.textContent = `${ballotDraft.length} / ${MAX_BALLOT_SIZE} selected`;
@@ -517,8 +543,16 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
       : 'Save my ballot on this device';
     el.ballotSave.disabled = ballotDraft.length === 0 || !hasChanges;
     el.ballotWithdraw.hidden = savedBallot.length === 0;
+    el.ballotAddButton.disabled = ballotDraft.length >= MAX_BALLOT_SIZE;
+    el.ballotFilmSearch.disabled = ballotDraft.length >= MAX_BALLOT_SIZE;
+    el.ballotAddHint.textContent =
+      ballotDraft.length >= MAX_BALLOT_SIZE
+        ? 'Your Top 10 is full. Remove a pick to add another.'
+        : 'Choose a title, then add it to your ballot.';
 
-    if (ballotLoadFailed) {
+    if (ballotNotice) {
+      el.ballotStatus.textContent = ballotNotice;
+    } else if (ballotLoadFailed) {
       el.ballotStatus.textContent = 'Your saved ballot could not be read from this browser.';
     } else if (hasChanges) {
       el.ballotStatus.textContent =
@@ -551,8 +585,11 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     if (!filmByRank.has(rank)) return;
     if (ballotDraft.includes(rank)) {
       ballotDraft = ballotDraft.filter((item) => item !== rank);
+      ballotNotice = `Removed ${filmByRank.get(rank).title} from your draft Top 10.`;
+      if (savedBallot.includes(rank)) ballotNotice += ' Save the update to change your personal ranking.';
     } else if (ballotDraft.length < MAX_BALLOT_SIZE) {
       ballotDraft = [...ballotDraft, rank];
+      ballotNotice = `Added ${filmByRank.get(rank).title} as pick ${ballotDraft.length} of ${MAX_BALLOT_SIZE}.`;
     } else {
       showToast(`Your ballot is limited to ${MAX_BALLOT_SIZE} films`);
       return;
@@ -567,7 +604,53 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     const next = [...ballotDraft];
     [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
     ballotDraft = next;
+    ballotNotice = `${filmByRank.get(rank).title} moved to pick ${nextIndex + 1}.`;
     renderBallot();
+    $(`[data-ballot-title="${rank}"]`, el.ballotList)?.focus();
+  }
+
+  function addBallotFilm(value) {
+    const film = ballotFilmByLabel.get(normalize(value));
+    if (!film) {
+      ballotNotice = 'Choose a film from the suggestions so we can identify the right title.';
+      el.ballotStatus.textContent = ballotNotice;
+      el.ballotFilmSearch.focus();
+      return;
+    }
+
+    const existingIndex = ballotDraft.indexOf(film.rank);
+    if (existingIndex >= 0) {
+      ballotNotice = `${film.title} is already pick ${existingIndex + 1} in your ballot.`;
+      el.ballotFilmSearch.value = '';
+      renderBallot();
+      el.ballotFilmSearch.focus();
+      return;
+    }
+
+    if (ballotDraft.length >= MAX_BALLOT_SIZE) {
+      ballotNotice = `Your Top 10 is full. Remove a pick before adding ${film.title}.`;
+      updateBallotUI();
+      return;
+    }
+
+    ballotDraft = [...ballotDraft, film.rank];
+    ballotNotice = `Added ${film.title} as pick ${ballotDraft.length} of ${MAX_BALLOT_SIZE}.`;
+    el.ballotFilmSearch.value = '';
+    renderBallot();
+    el.ballotFilmSearch.focus();
+  }
+
+  function removeBallotFilm(rank) {
+    const index = ballotDraft.indexOf(rank);
+    if (index < 0) return;
+    const [filmRank] = ballotDraft.splice(index, 1);
+    const film = filmByRank.get(filmRank);
+    ballotNotice = `Removed ${film.title} from your draft Top 10.`;
+    if (savedBallot.includes(filmRank)) ballotNotice += ' Save the update to change your personal ranking.';
+    renderBallot();
+    const nextRank = ballotDraft[Math.min(index, ballotDraft.length - 1)];
+    if (nextRank) $(`[data-ballot-title="${nextRank}"]`, el.ballotList)?.focus();
+    else el.ballotFilmSearch.focus();
   }
 
   function saveBallotOnDevice() {
@@ -576,6 +659,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
       const ballot = normalizeBallot(ballotDraft, new Set(filmByRank.keys()));
       localStorage.setItem(BALLOT_KEY, JSON.stringify(ballot));
       ballotLoadFailed = false;
+      ballotNotice = '';
       savedBallot = ballot;
       ballotDraft = [...ballot];
       renderBallot();
@@ -591,6 +675,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     try {
       localStorage.removeItem(BALLOT_KEY);
       ballotLoadFailed = false;
+      ballotNotice = '';
       savedBallot = [];
       ballotDraft = [];
       renderBallot();
@@ -988,7 +1073,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
       const removeButton = event.target.closest('[data-ballot-remove]');
       if (removeButton) {
         event.preventDefault();
-        toggleBallot(Number(removeButton.dataset.ballotRemove));
+        removeBallotFilm(Number(removeButton.dataset.ballotRemove));
         return;
       }
 
@@ -1022,6 +1107,11 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
         event.preventDefault();
         pickRandom();
       }
+    });
+
+    el.ballotAddForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      addBallotFilm(el.ballotFilmSearch.value);
     });
   }
 
@@ -1084,6 +1174,7 @@ import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ball
     }
 
     buildTicker();
+    buildBallotFilmOptions();
     buildTopTen();
     buildDecadeFilters();
     buildGenreFilter();

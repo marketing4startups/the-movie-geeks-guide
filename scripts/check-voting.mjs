@@ -30,11 +30,15 @@ const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 const app = await fs.readFile(path.join(root, 'app.js'), 'utf8');
 assert.match(html, /id="ballotList"/);
 assert.match(html, /id="ballotSave"/);
+assert.match(html, /id="ballotAddForm"/);
+assert.match(html, /list="ballotFilmOptions"/);
 assert.match(html, /This is not a shared poll/);
 assert.match(html, /type="module" src="app\.js"/);
 assert.match(app, /moviegeeks\.ballot\.v1/);
 assert.match(app, /sortFilmsByBallot\(filtered, savedBallot, state\.sort\)/);
 assert.match(app, /function saveBallotOnDevice\(\)/);
 assert.match(app, /function withdrawBallot\(\)/);
+assert.match(app, /function addBallotFilm\(value\)/);
+assert.match(app, /function removeBallotFilm\(rank\)/);
 
 console.log('Voting checks passed: ballots are limited, unique, validated, reorderable, and clearly device-local.');

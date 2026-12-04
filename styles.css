@@ -1509,6 +1509,59 @@ body.menu-open .site-header::before {
   line-height: 1.6;
 }
 
+.ballot-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  max-width: 720px;
+  margin-top: 22px;
+}
+
+.ballot-search-field {
+  min-width: 0;
+}
+
+.ballot-search-field input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--ink-line);
+  border-radius: 0;
+  padding: 0 12px;
+  background: rgba(11, 11, 12, 0.045);
+  color: var(--ink);
+  font: inherit;
+}
+
+.ballot-search-field input::placeholder {
+  color: var(--muted-ink);
+  opacity: 0.8;
+}
+
+.ballot-search-field input:focus-visible,
+.ballot-add-form button:focus-visible,
+.ballot-item-actions button:focus-visible,
+.ballot-film-title:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.ballot-add-form input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ballot-add-form .button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.ballot-add-hint {
+  grid-column: 1 / -1;
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+}
+
 .ballot-count {
   flex: 0 0 auto;
   color: var(--red);
@@ -3720,6 +3773,14 @@ body.menu-open .site-header::before {
 
   .ballot-heading {
     display: block;
+  }
+
+  .ballot-add-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ballot-add-form .button {
+    justify-self: start;
   }
 
   .ballot-count {

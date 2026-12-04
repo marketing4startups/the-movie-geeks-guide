@@ -9,7 +9,7 @@ The public pages are dependency-free: plain HTML, CSS and JavaScript, with a sma
 ## What's inside
 
 - **The countdown** — the complete 100-film ranking, a top-ten showcase and a stats section breaking down the canon by decade, director and genre.
-- **Your Top 10 ballot** — choose and order up to ten films. Saving a ballot on this device puts those picks first in your personal archive listing; it does not change the published ranking or count votes from other visitors.
+- **Your Top 10 ballot** — search for any of the 100 films, choose and order up to ten, and edit your picks with keyboard-accessible controls. Saving a ballot on this device puts those picks first in your personal archive listing; it does not change the published ranking or count votes from other visitors.
 - **The archive** — searchable, filterable film cards with a saved watchlist, Top 10 ballot controls and film-detail dialogs.
 - **The reviews** — 100 original review pages, one per film, each with an essay, "The moment", "The verdict", film credits and previous/next navigation.
 - **The review index** — every review in one place, with search, decade filters, a random-review button and an empty state.
