@@ -226,15 +226,32 @@
                 <p class="section-label">Your picks / saved on this device</p>
                 <h3 id="ballot-title">Build your Top 10.</h3>
                 <p class="ballot-intro">
-                  Choose up to ten films, then move them into your order. Saving puts your picks
-                  first in your personal full-list view. This is not a shared poll.
+                  Search the archive or add a film here, then put your picks in order. Saving puts
+                  them first in your personal list. This is not a shared poll.
                 </p>
               </div>
               <p class="ballot-count" id="ballotCount">0 / 10 selected</p>
             </div>
+            <form class="ballot-add-form" id="ballotAddForm">
+              <label class="ballot-search-field" for="ballotFilmSearch">
+                <span class="sr-only">Search films to add to your Top 10</span>
+                <input
+                  id="ballotFilmSearch"
+                  name="ballotFilmSearch"
+                  type="search"
+                  list="ballotFilmOptions"
+                  placeholder="Search any of the 100 films…"
+                  autocomplete="off"
+                  aria-describedby="ballotAddHint"
+                />
+                <datalist id="ballotFilmOptions"></datalist>
+              </label>
+              <button class="button button-ghost" type="submit" id="ballotAddButton">Add film</button>
+              <span class="ballot-add-hint" id="ballotAddHint">Choose a title, then add it to your ballot.</span>
+            </form>
             <ol class="ballot-list" id="ballotList" aria-label="Your Top 10 ballot"></ol>
             <p class="ballot-empty" id="ballotEmpty">
-              Your ballot is empty. Add films from the cards below or open a film for details.
+              Start with a film you love. You can add picks here or from any film card.
             </p>
             <div class="ballot-actions">
               <button class="button button-primary" type="button" id="ballotSave" disabled>
