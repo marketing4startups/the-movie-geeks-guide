@@ -1,4 +1,6 @@
 /* global MGG_FILMS */
+import { MAX_BALLOT_SIZE, normalizeBallot, sortFilmsByBallot } from './data/ballot.js';
+
 (() => {
   'use strict';
 
@@ -6,6 +8,7 @@
   const filmByRank = new Map(films.map((film) => [film.rank, film]));
   const WATCHLIST_KEY = 'moviegeeks.watchlist.v1';
   const VIEW_KEY = 'moviegeeks.view.v1';
+  const BALLOT_KEY = 'moviegeeks.ballot.v1';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -22,6 +25,9 @@
   };
 
   let watchlist = loadWatchlist();
+  let ballotLoadFailed = false;
+  let savedBallot = loadBallot();
+  let ballotDraft = [...savedBallot];
   let toastTimer = 0;
   let lastFocus = null;
 
@@ -65,6 +71,12 @@
     nextTitle: $('#nextTitle'),
     toast: $('#toast'),
     footerYear: $('#footerYear'),
+    ballotCount: $('#ballotCount'),
+    ballotList: $('#ballotList'),
+    ballotEmpty: $('#ballotEmpty'),
+    ballotSave: $('#ballotSave'),
+    ballotWithdraw: $('#ballotWithdraw'),
+    ballotStatus: $('#ballotStatus'),
   };
 
   const pad = (number, length = 3) => String(number).padStart(length, '0');
@@ -115,6 +127,16 @@
       localStorage.setItem(WATCHLIST_KEY, JSON.stringify([...watchlist].sort((a, b) => a - b)));
     } catch {
       /* Storage may be unavailable; the session still works. */
+    }
+  }
+
+  function loadBallot() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BALLOT_KEY) || '[]');
+      return normalizeBallot(saved, new Set(filmByRank.keys()));
+    } catch {
+      ballotLoadFailed = true;
+      return [];
     }
   }
 
@@ -189,6 +211,13 @@
               <p class="top-card-note">${escapeHTML(film.note)}</p>
               <div class="top-card-foot">
                 <span class="top-card-director">Directed by<br />${escapeHTML(film.director)}</span>
+                <button
+                  class="top-card-ballot"
+                  type="button"
+                  data-ballot-toggle="${film.rank}"
+                  aria-pressed="false"
+                  aria-label="Add ${escapeHTML(film.title)} to your Top 10 ballot"
+                >Add to my Top 10</button>
                 <span class="top-card-direction" aria-hidden="true">${iconArrow}</span>
               </div>
             </div>
@@ -204,6 +233,10 @@
 
     el.topTen.innerHTML = markup;
     updateTopButtons();
+  }
+
+  function ballotButtonMarkup(film) {
+    return `<button class="film-card-ballot" type="button" data-ballot-toggle="${film.rank}" aria-pressed="false" aria-label="Add ${escapeHTML(film.title)} to your Top 10 ballot">Add to my Top 10</button>`;
   }
 
   function buildDecadeFilters() {
@@ -288,12 +321,12 @@
       return terms.every((term) => haystack.includes(term));
     });
 
-    filtered.sort((a, b) => (state.sort === 'asc' ? a.rank - b.rank : b.rank - a.rank));
-    return filtered;
+    return sortFilmsByBallot(filtered, savedBallot, state.sort);
   }
 
   function filmCardMarkup(film, index) {
     const saved = watchlist.has(film.rank);
+    const ballotPosition = savedBallot.indexOf(film.rank);
 
     return `
       <article class="film-card is-new" data-rank="${film.rank}" style="--card-index: ${Math.min(index, 12)}">
@@ -305,6 +338,7 @@
             decoding="async"
           />
           <span class="film-card-rank" aria-hidden="true">${pad(film.rank)}</span>
+          ${ballotPosition >= 0 ? `<span class="film-card-ballot-rank">Your #${pad(ballotPosition + 1, 2)}</span>` : ''}
           <span class="film-card-view" aria-hidden="true">View film ${iconArrow}</span>
           <button
             class="film-card-save"
@@ -338,6 +372,7 @@
           ${iconBookmark}
           <span>${saved ? 'Saved' : 'Save'}</span>
         </button>
+        ${ballotButtonMarkup(film)}
         <button
           class="film-card-hit"
           type="button"
@@ -367,7 +402,8 @@
         filtered.length === films.length
           ? `Showing all ${films.length} films`
           : `Showing ${filtered.length} of ${films.length} films`;
-      el.resultsCount.textContent = state.watchlistOnly ? `${label} · My watchlist` : label;
+      const listLabel = state.watchlistOnly ? `${label} · My watchlist` : label;
+      el.resultsCount.textContent = savedBallot.length ? `${listLabel} · Your Top 10 first (this device)` : listLabel;
     } else {
       el.resultsCount.textContent = 'No films found';
     }
@@ -390,6 +426,7 @@
     }
 
     updateWatchlistUI();
+    updateBallotUI();
     el.filmGrid.classList.toggle('is-list', state.view === 'list');
     if (announce) {
       el.resultsCount.setAttribute('aria-live', 'polite');
@@ -443,6 +480,126 @@
     saveWatchlist();
     updateWatchlistUI();
     if (state.watchlistOnly) renderFilms();
+  }
+
+  function renderBallot() {
+    const markup = ballotDraft
+      .map((rank, index) => {
+        const film = filmByRank.get(rank);
+        if (!film) return '';
+        return `
+          <li class="ballot-item">
+            <span class="ballot-position">${pad(index + 1, 2)}</span>
+            <span class="ballot-film-title">${escapeHTML(film.title)} <small>${film.year}</small></span>
+            <div class="ballot-item-actions">
+              <button type="button" data-ballot-move="-1" data-ballot-rank="${rank}" aria-label="Move ${escapeHTML(film.title)} up" ${index === 0 ? 'disabled' : ''}>Move up</button>
+              <button type="button" data-ballot-move="1" data-ballot-rank="${rank}" aria-label="Move ${escapeHTML(film.title)} down" ${index === ballotDraft.length - 1 ? 'disabled' : ''}>Move down</button>
+              <button type="button" data-ballot-remove="${rank}" aria-label="Remove ${escapeHTML(film.title)} from your ballot">Remove</button>
+            </div>
+          </li>`;
+      })
+      .join('');
+
+    el.ballotList.innerHTML = markup;
+    el.ballotList.hidden = ballotDraft.length === 0;
+    el.ballotEmpty.hidden = ballotDraft.length > 0;
+    updateBallotUI();
+  }
+
+  function updateBallotUI() {
+    const hasChanges =
+      ballotDraft.length !== savedBallot.length || ballotDraft.some((rank, index) => rank !== savedBallot[index]);
+    const selected = new Set(ballotDraft);
+
+    el.ballotCount.textContent = `${ballotDraft.length} / ${MAX_BALLOT_SIZE} selected`;
+    el.ballotSave.textContent = savedBallot.length
+      ? 'Update my ballot on this device'
+      : 'Save my ballot on this device';
+    el.ballotSave.disabled = ballotDraft.length === 0 || !hasChanges;
+    el.ballotWithdraw.hidden = savedBallot.length === 0;
+
+    if (ballotLoadFailed) {
+      el.ballotStatus.textContent = 'Your saved ballot could not be read from this browser.';
+    } else if (hasChanges) {
+      el.ballotStatus.textContent =
+        'You have unsaved changes. Save your ballot on this device to apply the order to your personal list.';
+    } else if (savedBallot.length) {
+      el.ballotStatus.textContent =
+        'Ballot saved on this device. Your picks appear first in your personal list; they are not added to a shared poll.';
+    } else {
+      el.ballotStatus.textContent = 'Your ballot has not been submitted.';
+    }
+
+    $$('[data-ballot-toggle]').forEach((button) => {
+      const rank = Number(button.dataset.ballotToggle);
+      const film = filmByRank.get(rank);
+      if (!film) return;
+      const isSelected = selected.has(rank);
+      button.setAttribute('aria-pressed', String(isSelected));
+      button.setAttribute(
+        'aria-label',
+        `${isSelected ? 'Remove' : 'Add'} ${film.title} ${isSelected ? 'from' : 'to'} your Top 10 ballot`,
+      );
+      if (button.classList.contains('film-card-ballot') || button.classList.contains('top-card-ballot')) {
+        button.textContent = isSelected ? 'In my Top 10' : 'Add to my Top 10';
+      }
+      button.disabled = !isSelected && ballotDraft.length >= MAX_BALLOT_SIZE;
+    });
+  }
+
+  function toggleBallot(rank) {
+    if (!filmByRank.has(rank)) return;
+    if (ballotDraft.includes(rank)) {
+      ballotDraft = ballotDraft.filter((item) => item !== rank);
+    } else if (ballotDraft.length < MAX_BALLOT_SIZE) {
+      ballotDraft = [...ballotDraft, rank];
+    } else {
+      showToast(`Your ballot is limited to ${MAX_BALLOT_SIZE} films`);
+      return;
+    }
+    renderBallot();
+  }
+
+  function moveBallotFilm(rank, direction) {
+    const index = ballotDraft.indexOf(rank);
+    const nextIndex = index + direction;
+    if (index < 0 || nextIndex < 0 || nextIndex >= ballotDraft.length) return;
+    const next = [...ballotDraft];
+    [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
+    ballotDraft = next;
+    renderBallot();
+  }
+
+  function saveBallotOnDevice() {
+    if (!ballotDraft.length) return;
+    try {
+      const ballot = normalizeBallot(ballotDraft, new Set(filmByRank.keys()));
+      localStorage.setItem(BALLOT_KEY, JSON.stringify(ballot));
+      ballotLoadFailed = false;
+      savedBallot = ballot;
+      ballotDraft = [...ballot];
+      renderBallot();
+      renderFilms();
+      showToast('Your ballot is saved on this device');
+    } catch {
+      el.ballotStatus.textContent =
+        'Your ballot could not be saved in this browser. Check its storage settings and try again.';
+    }
+  }
+
+  function withdrawBallot() {
+    try {
+      localStorage.removeItem(BALLOT_KEY);
+      ballotLoadFailed = false;
+      savedBallot = [];
+      ballotDraft = [];
+      renderBallot();
+      renderFilms();
+      showToast('Your saved ballot was withdrawn from this device');
+    } catch {
+      el.ballotStatus.textContent =
+        'Your ballot could not be withdrawn from this browser. Check its storage settings and try again.';
+    }
   }
 
   function showToast(message) {
@@ -563,6 +720,8 @@
     el.dialogSource.href = film.href;
     el.dialogReview.href = film.review || 'reviews/index.html';
     el.dialogPosition.textContent = `No. ${pad(film.rank)} / 100`;
+    const dialogBallot = $('[data-ballot-toggle]', el.dialog);
+    dialogBallot.dataset.ballotToggle = String(film.rank);
 
     const previous = filmByRank.get(film.rank - 1);
     const next = filmByRank.get(film.rank + 1);
@@ -573,6 +732,7 @@
 
     el.dialogScroll.scrollTop = 0;
     updateWatchlistUI();
+    updateBallotUI();
 
     if (!el.dialog.open) {
       el.dialog.showModal();
@@ -811,6 +971,37 @@
 
   function initDelegatedActions() {
     document.addEventListener('click', (event) => {
+      const ballotButton = event.target.closest('[data-ballot-toggle]');
+      if (ballotButton) {
+        event.preventDefault();
+        toggleBallot(Number(ballotButton.dataset.ballotToggle));
+        return;
+      }
+
+      const moveButton = event.target.closest('[data-ballot-move]');
+      if (moveButton) {
+        event.preventDefault();
+        moveBallotFilm(Number(moveButton.dataset.ballotRank), Number(moveButton.dataset.ballotMove));
+        return;
+      }
+
+      const removeButton = event.target.closest('[data-ballot-remove]');
+      if (removeButton) {
+        event.preventDefault();
+        toggleBallot(Number(removeButton.dataset.ballotRemove));
+        return;
+      }
+
+      if (event.target.closest('#ballotSave')) {
+        saveBallotOnDevice();
+        return;
+      }
+
+      if (event.target.closest('#ballotWithdraw')) {
+        withdrawBallot();
+        return;
+      }
+
       const saveButton = event.target.closest('[data-save]');
       if (saveButton) {
         event.preventDefault();
@@ -881,6 +1072,7 @@
 
     el.footerYear.textContent = String(new Date().getFullYear());
     syncFilterControls();
+    renderBallot();
     renderFilms();
     el.filmGrid.classList.toggle('is-list', state.view === 'list');
   }

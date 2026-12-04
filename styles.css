@@ -1476,6 +1476,168 @@ body.menu-open .site-header::before {
   color: var(--red);
 }
 
+.ballot-panel {
+  margin-top: clamp(38px, 5vw, 64px);
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--ink-line);
+  background: rgba(11, 11, 12, 0.035);
+}
+
+.ballot-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.ballot-heading .section-label {
+  margin-bottom: 12px;
+}
+
+.ballot-heading h3 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.ballot-intro {
+  max-width: 610px;
+  margin-top: 12px;
+  color: var(--muted-ink);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.ballot-count {
+  flex: 0 0 auto;
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ballot-list {
+  display: grid;
+  gap: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ballot-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 58px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.ballot-item:last-child {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.ballot-position {
+  color: var(--red);
+  font-family: var(--display);
+  font-size: 1.4rem;
+}
+
+.ballot-film-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.ballot-film-title small {
+  margin-left: 6px;
+  color: var(--muted-ink);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.ballot-item-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.ballot-item-actions button {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 3px 0;
+  background: transparent;
+  color: var(--muted-ink);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ballot-item-actions button:hover,
+.ballot-item-actions button:last-child {
+  color: var(--red);
+}
+
+.ballot-item-actions button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.ballot-empty {
+  margin-top: 24px;
+  padding: 18px;
+  border-top: 1px solid var(--ink-line);
+  color: var(--muted-ink);
+  font-size: 0.92rem;
+}
+
+.ballot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+.ballot-actions .button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.ballot-status {
+  flex: 1 1 280px;
+  color: var(--muted-ink);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.top-card-ballot {
+  position: absolute;
+  z-index: 5;
+  top: 54px;
+  right: 13px;
+  border: 1px solid rgba(241, 236, 226, 0.55);
+  padding: 8px 10px;
+  background: rgba(11, 11, 12, 0.76);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.top-card-ballot:hover,
+.top-card-ballot[aria-pressed='true'] {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.top-card-ballot:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
 /* ---------- Archive / list ---------- */
 
 .archive {
@@ -1889,6 +2051,20 @@ body.menu-open .site-header::before {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
+.film-card-ballot-rank {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  left: 9px;
+  padding: 4px 5px;
+  background: var(--red);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .film-card-view {
   position: absolute;
   z-index: 2;
@@ -2045,6 +2221,33 @@ body.menu-open .site-header::before {
   display: none;
 }
 
+.film-card-ballot {
+  position: relative;
+  z-index: 5;
+  margin-top: 11px;
+  border: 1px solid rgba(241, 236, 226, 0.22);
+  padding: 8px 9px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.film-card-ballot:hover,
+.film-card-ballot[aria-pressed='true'] {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.film-card-ballot:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
 .film-card-hit {
   position: absolute;
   z-index: 4;
@@ -2067,7 +2270,7 @@ body.menu-open .site-header::before {
 
 .film-grid.is-list .film-card {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) auto;
+  grid-template-columns: 100px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 20px;
   min-height: 98px;
@@ -2119,6 +2322,15 @@ body.menu-open .site-header::before {
     border-color 0.2s ease,
     background-color 0.2s ease,
     color 0.2s ease;
+}
+
+.film-grid.is-list .film-card-ballot {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  height: 34px;
+  margin-top: 0;
+  white-space: nowrap;
 }
 
 .film-grid.is-list .film-card-list-save svg {
@@ -3502,6 +3714,30 @@ body.menu-open .site-header::before {
 }
 
 @media (max-width: 640px) {
+  .ballot-panel {
+    padding: 20px 16px;
+  }
+
+  .ballot-heading {
+    display: block;
+  }
+
+  .ballot-count {
+    margin-top: 12px;
+  }
+
+  .ballot-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 10px;
+  }
+
+  .ballot-item-actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
   :root {
     --header-h: 64px;
     --gutter: 20px;
@@ -3722,7 +3958,7 @@ body.menu-open .site-header::before {
   }
 
   .film-grid.is-list .film-card {
-    grid-template-columns: 74px minmax(0, 1fr) auto;
+    grid-template-columns: 74px minmax(0, 1fr) auto auto;
     gap: 13px;
     min-height: 74px;
     padding-right: 2px;
@@ -3731,6 +3967,18 @@ body.menu-open .site-header::before {
   .film-grid.is-list .film-card-list-save {
     width: 31px;
     padding: 0;
+  }
+
+  .film-grid.is-list .film-card-ballot {
+    width: 31px;
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .film-grid.is-list .film-card-ballot::after {
+    content: '10';
+    font-size: 9px;
   }
 
   .film-grid.is-list .film-card-list-save span {
@@ -3893,7 +4141,7 @@ body.menu-open .site-header::before {
   }
 
   .film-grid.is-list .film-card {
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 1fr) 31px 31px;
   }
 
   .film-grid.is-list .film-card-visual {
